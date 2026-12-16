@@ -607,7 +607,8 @@ const APELIDO = {
   'MQ000619':'CPVS 280 R · SVR 280', 'MQ000620':'CPVS 280 R · SVR 280',
   'MQ000547':'SF-320', 'MQ000548':'SF-320', 'MQ000543':'CLM 320',
   // Pista do site (Baquelite da Resistência): CPVS 290 R = FS 290 A
-  'MQ000327':'FS 290 A', 'MQ000328':'FS 290 A', 'MQ000606':'FS 290 A', 'MQ000329':'CPVS 290 R', 'MQ000330':'CPVS 290 R'
+  'MQ000327':'FS 290 A', 'MQ000328':'FS 290 A', 'MQ000606':'FS 290 A', 'MQ000329':'CPVS 290 R', 'MQ000330':'CPVS 290 R',
+  'MQ000375':'Guilhotina pequena'
 };
 const apelido = c => APELIDO[String(c||'').toUpperCase().replace(/-[A-Z]{1,2}$/,'')]||'';
 const siteMQ = c => SITE_MQ[String(c||'').toUpperCase().replace(/-[A-Z]{1,2}$/,'')]||'';
@@ -1013,7 +1014,7 @@ function search(list,q,limit){
   for(const o of list){ if(!wantRef&&o!==exact&&/^MQ.*-R[A-D]$/.test(o.c)) continue; prep(o); let sc=0, hit=0, fuzzy=false;
     for(let i=0;i<toks.length;i++){ const r=tokMatch(o,toks[i],alts[i]); if(r){ hit++; sc+=r; if(r===1) fuzzy=true; } }
     const need=toks.length>=3?toks.length-1:toks.length;
-    if(hit>=need){ if(hit<toks.length) sc-=4; if(o.c.startsWith('MQ')&&!/-R[A-Z]$/.test(o.c)) sc+=1; if(o===exact) sc+=100; if(o.c.startsWith('MQ')&&rawC.length>=4){ const al=norm(apelido(o.c)+' '+siteMQ(o.c)).replace(/[\s.\-·]/g,''); if(al.includes(rawC)) sc+=6; } if(rawC.length>=5&&/[A-Z]/.test(rawC)&&/\b[A-Z]\b/.test(raw)&&norm(o.d).replace(/[\s.\-·]/g,'').includes(rawC)) sc+=3; scored.push({o,sc,fuzzy,partial:hit<toks.length}); } }
+    if(hit>=need){ if(hit<toks.length) sc-=4; if(o.c.startsWith('MQ')&&!/-R[A-Z]$/.test(o.c)) sc+=1; if(o===exact) sc+=100; if(o.c.startsWith('MQ')&&rawC.length>=4&&(/\d/.test(rawC)||/\s/.test(raw.trim()))){ const al=norm(apelido(o.c)+' '+siteMQ(o.c)).replace(/[\s.\-·]/g,''); if(al.includes(rawC)) sc+=6; } if(rawC.length>=5&&/[A-Z]/.test(rawC)&&/\b[A-Z]\b/.test(raw)&&norm(o.d).replace(/[\s.\-·]/g,'').includes(rawC)) sc+=3; scored.push({o,sc,fuzzy,partial:hit<toks.length}); } }
   scored.sort((a,b)=>b.sc-a.sc||a.o.d.length-b.o.d.length);
   return scored.slice(0,limit).map(x=>{ x.o._fz=x.fuzzy||x.partial; return x.o; });
 }
