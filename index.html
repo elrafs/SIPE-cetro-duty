@@ -390,6 +390,12 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 
 /* ===== v01.11: seladora 3D na Home ===== */
 .seladora-iso.tri .sel3d{position:relative}
+.sel3d-360{position:absolute;left:4px;bottom:4px;width:54px;height:54px;z-index:2;pointer-events:none;opacity:.55;transition:opacity .45s}
+.sel3d-360.fora{opacity:0}
+.sel3d-360 svg{width:100%;height:100%;display:block}
+.seladora-iso .sel3d-360 path{stroke:#c9c6d3;stroke-width:2.4;fill:none}
+.seladora-iso .sel3d-360 path.cheia{fill:#c9c6d3;stroke-width:1.2}
+.sel3d-360 text{fill:#c9c6d3;font:700 10.5px Montserrat,Arial,sans-serif}
 .sel3d-lbl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
 .sel3d-lbl.on{opacity:1}
 .sel3d-lbl svg{position:absolute;inset:0;overflow:visible}
@@ -445,7 +451,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
         <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.12 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
           <li><b>Surpresa na Home (v01.12):</b> a seladora 3D guarda um segredo para quem for curioso. 🥚</li>
-          <li><b>Seladora em 3D na Home (v01.11):</b> a ilustração da Home virou um modelo 3D da seladora contínua, que desmonta e monta peça por peça ao abrir, ao voltar para a Home, ao passar o mouse e ao tocar. Arraste para girar (o anel com duas setas em volta da base indica isso). Em aparelhos sem 3D, continua a ilustração anterior.</li>
+          <li><b>Seladora em 3D na Home (v01.11):</b> a ilustração da Home virou um modelo 3D da seladora contínua, que desmonta e monta peça por peça ao abrir, ao voltar para a Home, ao passar o mouse e ao tocar. Arraste para girar (o ícone 360° no canto indica isso). Em aparelhos sem 3D, continua a ilustração anterior.</li>
           <li><b>Impressão limpa (v01.10):</b> a etiqueta impressa não leva mais o link/endereço que o navegador colocava; data e hora e o nome do sistema agora saem no topo pelo próprio SIPE.</li>
           <li><b>Busca por apelido (v01.10):</b> "Guilhotina pequena" leva à MQ000375.</li>
           <li><b>Atalhos no cabeçalho (v01.09):</b> tocar no logo da Cetro volta para a Home; tocar no #DNACetro (etiqueta ou hélice) abre o site cetro.com.br.</li>
@@ -757,7 +763,11 @@ function selHero3D(el){
   R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setClearColor(0x000000,0);
   const box=document.createElement('div'); box.className='sel3d'; box.appendChild(R.domElement);
   el.innerHTML=''; el.appendChild(box); el.classList.add('tri');
-  // sinalizador de giro: anel orbital com duas setas desenhado no próprio 3D (ver ORBITA abaixo)
+  // indicador de giro 360°: ícone pequeno, cinza translúcido, ao lado da máquina; some ao mexer e volta 1,5 s depois de parar
+  const ind=document.createElement('div'); ind.className='sel3d-360'; ind.setAttribute('aria-hidden','true');
+  ind.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23.7 22 A9 26 0 0 1 40.3 22"/><path d="M40.3 42 A9 26 0 0 1 24.2 45"/><path class="cheia" d="M24.2 38 L20.6 44.6 L27.6 44.8 Z"/><path d="M15 25 A27 9 0 0 0 20 40.06"/><path d="M30 40.95 A27 9 0 0 0 50.5 38.6"/><path class="cheia" d="M57.5 35.6 L49.2 35 L51.6 42.2 Z"/><path d="M49 25 A27 9 0 0 1 58.6 30.5"/><text x="32" y="35.6" text-anchor="middle">360°</text></svg>';
+  box.appendChild(ind);
+  let indTm=null; const indHide=()=>{ ind.classList.add('fora'); clearTimeout(indTm); indTm=setTimeout(()=>{ if(!egg) ind.classList.remove('fora'); },1500); };
   // easter egg: camada de nomes e botão de play
   const lbl=document.createElement('div'); lbl.className='sel3d-lbl'; lbl.setAttribute('aria-hidden','true'); box.appendChild(lbl);
   const play=document.createElement('span'); play.className='sel3d-play'; play.setAttribute('role','button'); play.setAttribute('tabindex','0'); play.setAttribute('aria-label','Ver a seladora funcionando'); play.title='Ver a seladora funcionando';
@@ -777,21 +787,6 @@ function selHero3D(el){
     const sh=new THREE.Shape([[11,17.95],[28,17.95],[29,19.5],[28,22],[20,25],[10,26.04],[10,25.96]].map(p=>new THREE.Vector2(...p))),eg=new THREE.ExtrudeGeometry(sh,{depth:17,bevelEnabled:false});eg.rotateY(-Math.PI/2);eg.translate(8.5,0,0);
     const body=new THREE.Mesh(eg,new THREE.MeshBasicMaterial({color:0xbfe6f7,transparent:true,opacity:.9}));body.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg),new THREE.LineBasicMaterial({color:0x2c5c72})));g.add(body);
     b(17,.08,8.6,26,5.7,0xe8f7fd,.95);g.s=b(17,.1,2.4,26,3.2,0xf08a24,1);g.d=b(4,.12,1.2,26,8.2,0x10161c,1);g.visible=false;sc.add(g);return g});
-  // ORBITA: faixa em anel em volta da base, com abertura na frente e duas setas apontando uma para a outra
-  // (inspirada no ícone de "girar 360°"). Fica no chão da cena, então a máquina cobre a parte de trás do anel.
-  const ORB=(()=>{ const R0=82, Y0=-.5, Y1=3.2, CZ=3, gap=.42, A0=Math.PI/2+gap, A1=Math.PI/2+2*Math.PI-gap, S=96, p=[], c=[];
-    const P=(a,y)=>[R0*Math.cos(a),y,CZ+R0*Math.sin(a)];
-    const col=a=>{ const f=.5+.5*Math.sin(a); return f>.5?[1,1,1]:[.78,.72,.88]; }; // frente branca, fundo lilás claro
-    for(let i=0;i<S;i++){ const a=A0+(A1-A0)*i/S, b=A0+(A1-A0)*(i+1)/S, q=[P(a,Y0),P(b,Y0),P(b,Y1),P(a,Y1)], k=col((a+b)/2);
-      for(const v of [q[0],q[1],q[2],q[0],q[2],q[3]]){ p.push(...v); c.push(...k); } }
-    const seta=(a,dir)=>{ const t=[-Math.sin(a)*dir,0,Math.cos(a)*dir], base=P(a,0), L=15, H=6.5, mid=(Y0+Y1)/2;
-      const tip=[base[0]+t[0]*L,mid,base[2]+t[2]*L], b1=[base[0],mid-H,base[2]], b2=[base[0],mid+H,base[2]];
-      for(const v of [b1,tip,b2]){ p.push(...v); c.push(1,1,1); } };
-    seta(A0,-1); seta(A1,1);
-    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
-    const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.62,depthWrite:false});
-    const m=new THREE.Mesh(g,mat); m.renderOrder=2; const grp=new THREE.Group(); grp.add(m); sc.add(grp); return {grp,mat,R0,CZ,Y1}; })();
-  let orbUsado=false;
   const AZ0=.62, EL0=.42;
   let t=0, goal=0, az=AZ0, el0=EL0, fit=null, last=0, dirty=true, wt=-1, tm=null, raf=0, ang=0, run=false, xr=false, egg=null, showLbl=false;
   const V=new THREE.Vector3();
@@ -817,7 +812,7 @@ function selHero3D(el){
       az=egg.a0+(AZ0+2*Math.PI-egg.a0)*ez(e/2.6); el0=egg.e0+(EL0-egg.e0)*ez(e/2.6);
       if(e>=2.6&&!showLbl&&e<5.8){ az=AZ0; el0=EL0; showLbl=true; lbl.classList.add('on'); }
       if(e>=5.8&&showLbl){ showLbl=false; lbl.classList.remove('on'); goal=0; }
-      if(e>=5.8&&t===0){ egg=null; play.hidden=false; play.classList.add('on'); }
+      if(e>=5.8&&t===0){ egg=null; play.hidden=false; play.classList.add('on'); indHide(); }
     } else if(egg.k==='play'){ // ~10 s: embalagens passando, gira para trás com a carcaça em raio-X e volta
       run=true; ang+=egg.dt;
       if(e<1.5) az=AZ0;
@@ -827,7 +822,7 @@ function selHero3D(el){
       else az=AZ0;
       el0=EL0-.22*Math.sin(Math.min(1,Math.max(0,(e-1.5)/7.5))*Math.PI);
       if(e>=1.5&&!xr) setXray(true); if(e>=9&&xr) setXray(false);
-      if(e>=10){ egg=null; run=false; az=AZ0; el0=EL0; bags.forEach(b=>b.visible=false); for(const n of N) if(n.spin) n.o.rotation[n.spin.ax]=0; play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
+      if(e>=10){ egg=null; indHide(); run=false; az=AZ0; el0=EL0; bags.forEach(b=>b.visible=false); for(const n of N) if(n.spin) n.o.rotation[n.spin.ax]=0; play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
     }
     dirty=true; }
   function frame(now){ raf=0; const dt=Math.min(.05,((now-last)||16)/1000); last=now;
@@ -841,12 +836,10 @@ function selHero3D(el){
       bags.forEach((b,i)=>{ const x=66-((ang*8+i*44+16)%132); b.position.x=x; b.visible=run&&t===0; b.s.visible=x<12; b.d.visible=x<-30; });
       if(wt!==t){ wt=t; W.geometry.dispose(); W.geometry=mesh(SEL3D.wires(t))[0];
         for(const q of TR){ const A=q.g==='ban'?q.a.map((v,i)=>v+o.est[i]):q.a, B=q.a.map((v,i)=>v+o[q.g][i]); q.l.geometry.dispose(); q.l.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...A),new THREE.Vector3(...B)]); q.l.computeLineDistances(); q.l.visible=t>0; } }
-      ORB.grp.rotation.y=az; ORB.grp.visible=!egg;
-      const d=new THREE.Vector3(Math.sin(az)*Math.cos(el0),Math.sin(el0),Math.cos(az)*Math.cos(el0)); cam.position.copy(d); cam.up.set(0,1,0); cam.lookAt(0,0,0); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+            const d=new THREE.Vector3(Math.sin(az)*Math.cos(el0),Math.sin(el0),Math.cos(az)*Math.cos(el0)); cam.position.copy(d); cam.up.set(0,1,0); cam.lookAt(0,0,0); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
       let a=[1e9,1e9], b=[-1e9,-1e9];
       for(const n of N) for(let i=0;i<8;i++){ V.set(i&1?n.bb.max.x:n.bb.min.x,i&2?n.bb.max.y:n.bb.min.y,i&4?n.bb.max.z:n.bb.min.z); V.x+=o[n.grp][0]; V.y+=o[n.grp][1]; V.z+=o[n.grp][2]; V.applyMatrix4(cam.matrixWorldInverse); a=[Math.min(a[0],V.x),Math.min(a[1],V.y)]; b=[Math.max(b[0],V.x),Math.max(b[1],V.y)]; }
-      if(ORB.grp.visible){ const ca=Math.cos(az), sa=Math.sin(az); for(let i=0;i<32;i++){ const an=i/16*Math.PI, x=ORB.R0*Math.cos(an), z=ORB.CZ+ORB.R0*Math.sin(an); V.set(x*ca+z*sa, i%2?ORB.Y1:-.5, -x*sa+z*ca); V.applyMatrix4(cam.matrixWorldInverse); a=[Math.min(a[0],V.x),Math.min(a[1],V.y)]; b=[Math.max(b[0],V.x),Math.max(b[1],V.y)]; } }
-      const k=Math.max((b[0]-a[0])/(w-8),(b[1]-a[1])/(h-8)), want=[(a[0]+b[0])/2,(a[1]+b[1])/2,k];
+            const k=Math.max((b[0]-a[0])/(w-8),(b[1]-a[1])/(h-8)), want=[(a[0]+b[0])/2,(a[1]+b[1])/2,k];
       fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want; if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.01)) dirty=true;
       const K=fit[2]; cam.left=fit[0]-w/2*K; cam.right=fit[0]+w/2*K; cam.bottom=fit[1]-h/2*K; cam.top=fit[1]+h/2*K; cam.updateProjectionMatrix(); R.render(sc,cam);
       drawLabels(w,h);
@@ -856,12 +849,12 @@ function selHero3D(el){
   const ro=new ResizeObserver(()=>{ const w=box.clientWidth,h=box.clientHeight; if(w&&h){ R.setSize(w,h); fit=null; dirty=true; kick(); } }); ro.observe(box);
   window.selPlay=function(){ if(egg) return; if(goal===1&&tm) return; clearTimeout(tm); goal=1; if(calm) t=1; dirty=true; kick();
     tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:4200); };
-  function eggSpin(){ clearTimeout(tm); tm=null; goal=1; egg={k:'spin',t0:performance.now(),a0:az,e0:el0}; kick(); }
-  function eggPlay(){ if(egg) return; clearTimeout(tm); tm=null; goal=0; play.classList.add('rodando'); egg={k:'play',t0:performance.now()}; kick(); }
+  function eggSpin(){ ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=1; egg={k:'spin',t0:performance.now(),a0:az,e0:el0}; kick(); }
+  function eggPlay(){ if(egg) return; ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=0; play.classList.add('rodando'); egg={k:'play',t0:performance.now()}; kick(); }
   // arrastar gira a máquina; um toque sem arrastar explode/monta; 3 toques seguidos = easter egg
   let drag=null, moved=false, taps=0, tapT=0;
   box.addEventListener('pointerdown',e=>{ if(e.target.closest('.sel3d-play')) return; drag=[e.clientX,e.clientY]; moved=false; try{ box.setPointerCapture(e.pointerId); }catch(_){} });
-  box.addEventListener('pointermove',e=>{ if(!drag||egg) return; const dx=e.clientX-drag[0], dy=e.clientY-drag[1]; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; drag=[e.clientX,e.clientY]; if(moved){ if(!orbUsado){ orbUsado=true; ORB.mat.opacity=.28; } az-=dx*.008; el0=Math.max(-.2,Math.min(1.45,el0+dy*.006)); dirty=true; kick(); } });
+  box.addEventListener('pointermove',e=>{ if(!drag||egg) return; const dx=e.clientX-drag[0], dy=e.clientY-drag[1]; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; drag=[e.clientX,e.clientY]; if(moved){ indHide(); az-=dx*.008; el0=Math.max(-.2,Math.min(1.45,el0+dy*.006)); dirty=true; kick(); } });
   ['pointerup','pointercancel'].forEach(x=>box.addEventListener(x,()=>{ drag=null; }));
   btn.addEventListener('click',e=>{
     e.stopImmediatePropagation(); e.preventDefault();
