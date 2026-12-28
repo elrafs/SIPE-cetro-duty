@@ -393,7 +393,10 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 .sel3d-orb{position:absolute;z-index:2;left:50%;bottom:1%;width:58%;transform:translateX(-50%);color:#fff;opacity:.42;pointer-events:none;transition:opacity .6s;animation:orbHint 3.2s ease-in-out infinite}
 .sel3d-lbl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
 .sel3d-lbl.on{opacity:1}
-.sel3d-lbl span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 9.5px/1.2 Montserrat,Arial,sans-serif;color:#fff;background:rgba(20,2,63,.62);border:1px solid rgba(98,173,154,.55);padding:1px 5px;border-radius:6px;letter-spacing:.01em}
+.sel3d-lbl svg{position:absolute;inset:0;overflow:visible}
+.seladora-iso .sel3d-lbl line{stroke:rgba(255,255,255,.55);stroke-width:.8}
+.seladora-iso .sel3d-lbl circle{fill:#62ad9a;stroke:#fff;stroke-width:.6}
+.sel3d-lbl span{position:absolute;transform:translateY(-50%);white-space:nowrap;font-weight:600;line-height:1.2;font-family:Montserrat,Arial,sans-serif;color:#fff;background:rgba(20,2,63,.72);border:1px solid rgba(98,173,154,.6);padding:1px 5px;border-radius:6px}
 .sel3d-play{position:absolute;right:6px;bottom:6px;z-index:4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(98,173,154,.22);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s;backdrop-filter:blur(3px)}
 .sel3d-play.on{opacity:.9;transform:scale(1)}
 .sel3d-play:hover{background:rgba(98,173,154,.4)}
@@ -789,10 +792,19 @@ function selHero3D(el){
   function setXray(on){ xr=on; for(const n of N){ const x=on&&(n.grp==='car'||n.grp==='cap'||n.grp==='tam'); n.m.material.transparent=x; n.m.material.opacity=x?.16:1; n.m.material.depthWrite=!x; n.m.renderOrder=x?5:0; n.l.material.color.set(x?0x62ad9a:0x0a1016); } dirty=true; }
   // nomes mostrados no easter egg (os principais, para caber na Home)
   const LBL={1:'Gabinete/Carcaça',2:'Capa de proteção',3:'Manípulo',5:'Cintas de teflon',6:'Bloco de aquecimento',8:'Bloco de resfriamento',10:'Correias dentadas',11:'Recartilhada',12:'Datador',15:'Esteira',19:'Motor e redutor',20:'Relé',21:'Micro-ventilador',27:'Tampa traseira',28:'Controlador'};
+  const MC=document.createElement('canvas').getContext('2d');
   function drawLabels(w,h){ if(!showLbl){ if(lbl.childElementCount) lbl.innerHTML=''; return; }
+    // nomes em duas colunas (esquerda/direita), espalhados na altura toda, ligados à peça por uma linha
     const Q=[]; for(const i in LBL){ V.set(...SEL3D.anchor(+i,t)).project(cam); Q.push({i,x:(V.x+1)/2*w,y:(1-V.y)/2*h}); }
-    for(let r=0;r<30;r++) for(let i=0;i<Q.length;i++) for(let j=0;j<i;j++){ const dx=Q[i].x-Q[j].x, dy=Q[i].y-Q[j].y; if(Math.abs(dx)<70&&Math.abs(dy)<13){ const s=(13-Math.abs(dy))/2*(dy<0?-1:1)||6.5; Q[i].y+=s; Q[j].y-=s; } }
-    lbl.innerHTML=Q.map(q=>'<span style="left:'+Math.max(2,Math.min(w-2,q.x)).toFixed(0)+'px;top:'+Math.max(6,Math.min(h-6,q.y)).toFixed(0)+'px">'+LBL[q.i]+'</span>').join(''); }
+    Q.sort((p,q)=>p.x-q.x); const nL=Math.ceil(Q.length/2), cols=[Q.slice(0,nL),Q.slice(nL)];
+    const fs=w<340?8.5:9.5; MC.font='600 '+fs+'px Montserrat,Arial,sans-serif';
+    const top=16, bot=h-34; let svg='', html='';
+    cols.forEach((col,side)=>{ col.sort((p,q)=>p.y-q.y); const n=col.length;
+      col.forEach((q,k)=>{ const ly=n>1?top+k*(bot-top)/(n-1):(top+bot)/2, tw=MC.measureText(LBL[q.i]).width+12;
+        const lx=side===0?4+tw:w-4-tw, ax=Math.max(1,Math.min(w-1,q.x)), ay=Math.max(1,Math.min(h-1,q.y));
+        svg+='<line x1="'+ax.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'"/><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="2"/>';
+        html+='<span class="'+(side?'d':'e')+'" style="'+(side?'right':'left')+':4px;top:'+ly.toFixed(0)+'px;font-size:'+fs+'px">'+LBL[q.i]+'</span>'; }); });
+    lbl.innerHTML='<svg width="'+w+'" height="'+h+'">'+svg+'</svg>'+html; }
   function egTick(now){ if(!egg) return; const e=(now-egg.t0)/1000;
     if(egg.k==='spin'){ // gira 360° abrindo, para de frente e mostra os nomes ~3 s
       az=egg.a0+(AZ0+2*Math.PI-egg.a0)*ez(e/2.6); el0=egg.e0+(EL0-egg.e0)*ez(e/2.6);
