@@ -391,6 +391,16 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 /* ===== v01.11: seladora 3D na Home ===== */
 .seladora-iso.tri .sel3d{position:relative}
 .sel3d-orb{position:absolute;z-index:2;left:50%;bottom:1%;width:58%;transform:translateX(-50%);color:#fff;opacity:.42;pointer-events:none;transition:opacity .6s;animation:orbHint 3.2s ease-in-out infinite}
+.sel3d-lbl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
+.sel3d-lbl.on{opacity:1}
+.sel3d-lbl span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 9.5px/1.2 Montserrat,Arial,sans-serif;color:#fff;background:rgba(20,2,63,.62);border:1px solid rgba(98,173,154,.55);padding:1px 5px;border-radius:6px;letter-spacing:.01em}
+.sel3d-play{position:absolute;right:6px;bottom:6px;z-index:4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(98,173,154,.22);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s;backdrop-filter:blur(3px)}
+.sel3d-play.on{opacity:.9;transform:scale(1)}
+.sel3d-play:hover{background:rgba(98,173,154,.4)}
+.sel3d-play.rodando{animation:playPulse 1.2s ease-in-out infinite}
+.sel3d-play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.seladora-iso .sel3d-play path{stroke:none;fill:#fff}
+@keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(98,173,154,.5)}50%{box-shadow:0 0 0 7px rgba(98,173,154,0)}}
 .sel3d-orb svg{display:block;width:100%;height:auto}
 .seladora-iso .sel3d-orb path{stroke:currentColor;stroke-width:2;fill:none}
 .sel3d-orb.usado{opacity:.22;animation:none}
@@ -417,11 +427,11 @@ body:not(.mode-refurb) #consBtn{display:none!important}
   <div id="home" class="home-only">
   <section class="hm2" aria-labelledby="hm2t">
     <div class="hm2-hero">
-      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.11 (Beta)</span></span></h2>
+      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.12 (Beta)</span></span></h2>
         <p>Consulte peças e equipamentos, exploda cada máquina em suas peças e monte etiquetas Refurbished.</p>
         <div class="hm2-act">
           <button class="hm2-b pri ico i-find" id="hgoCons" type="button">Consultar peças</button>
-          <a class="hm2-b sec ico i-chat" id="hsug" target="_blank" rel="noopener noreferrer" href="https://teams.microsoft.com/l/chat/0/0?users=lucasrsls@cetro.com.br&amp;message=Sugest%C3%A3o%20para%20o%20Sistema%20Integrado%20de%20Pe%C3%A7as%20e%20Equipamentos%20(v01.11%20Beta)%3A%20">Enviar sugestões</a>
+          <a class="hm2-b sec ico i-chat" id="hsug" target="_blank" rel="noopener noreferrer" href="https://teams.microsoft.com/l/chat/0/0?users=lucasrsls@cetro.com.br&amp;message=Sugest%C3%A3o%20para%20o%20Sistema%20Integrado%20de%20Pe%C3%A7as%20e%20Equipamentos%20(v01.12%20Beta)%3A%20">Enviar sugestões</a>
         </div>
         <p class="hm2-by">by Cetro Duty</p></div>
       <div class="hm2-art"><button class="clip-btn" type="button" id="selBtn" aria-label="Montar ou explodir a seladora" title="Clique para explodir ou montar"><div class="seladora-iso" data-modo="hero" role="img" aria-label="Vista explodida animada de uma seladora contínua"></div></button></div>
@@ -435,7 +445,8 @@ body:not(.mode-refurb) #consBtn{display:none!important}
       <div id="dash" class="card"></div>
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
-        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.11 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.12 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+          <li><b>Surpresa na Home (v01.12):</b> a seladora 3D guarda um segredo para quem for curioso. 🥚</li>
           <li><b>Seladora em 3D na Home (v01.11):</b> a ilustração da Home virou um modelo 3D da seladora contínua, que desmonta e monta peça por peça ao abrir, ao voltar para a Home, ao passar o mouse e ao tocar. Arraste para girar (a seta orbital clarinha abaixo da máquina indica isso). Em aparelhos sem 3D, continua a ilustração anterior.</li>
           <li><b>Impressão limpa (v01.10):</b> a etiqueta impressa não leva mais o link/endereço que o navegador colocava; data e hora e o nome do sistema agora saem no topo pelo próprio SIPE.</li>
           <li><b>Busca por apelido (v01.10):</b> "Guilhotina pequena" leva à MQ000375.</li>
@@ -752,25 +763,63 @@ function selHero3D(el){
   const orb=document.createElement('div'); orb.className='sel3d-orb'; orb.setAttribute('aria-hidden','true');
   orb.innerHTML='<svg viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14 Q100 46 176 14"/><path d="M17 20 L24 14 L32 16"/><path d="M168 16 L176 14 L183 20"/></svg>';
   box.appendChild(orb);
+  // easter egg: camada de nomes e botão de play
+  const lbl=document.createElement('div'); lbl.className='sel3d-lbl'; lbl.setAttribute('aria-hidden','true'); box.appendChild(lbl);
+  const play=document.createElement('span'); play.className='sel3d-play'; play.setAttribute('role','button'); play.setAttribute('tabindex','0'); play.setAttribute('aria-label','Ver a seladora funcionando'); play.title='Ver a seladora funcionando';
+  play.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg>'; play.hidden=true; box.appendChild(play);
   const sc=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,-900,900);
   const mesh=polys=>{const p=[],c=[],l=[];for(const f of polys){const k=SEL3D.shade(f.c,SEL3D.normal(f.v));for(let i=1;i<f.v.length-1;i++)for(const v of[f.v[0],f.v[i],f.v[i+1]]){p.push(...v);c.push(...k)}f.v.forEach((v,i)=>{if(f.e[i])l.push(...v,...f.v[(i+1)%f.v.length])})}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(l,3));return[g,e]};
   const mat=()=>new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  const N=SEL3D.nodes.map(n=>{const pv=n.spin?n.spin.c:[0,0,0],[g,e]=mesh(n.polys),o=new THREE.Group(),m=new THREE.Mesh(g,mat()),l=new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x0a1016}));for(const q of[m,l]){q.position.set(-pv[0],-pv[1],-pv[2]);o.add(q)}sc.add(o);g.computeBoundingBox();return{...n,o,pv,bb:g.boundingBox}});
+  const N=SEL3D.nodes.map(n=>{const pv=n.spin?n.spin.c:[0,0,0],[g,e]=mesh(n.polys),o=new THREE.Group(),m=new THREE.Mesh(g,mat()),l=new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x0a1016}));for(const q of[m,l]){q.position.set(-pv[0],-pv[1],-pv[2]);o.add(q)}sc.add(o);g.computeBoundingBox();return{...n,o,m,l,pv,bb:g.boundingBox}});
   const T=SEL3D.texts.map(t=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='bold 64px Arial';const w=x.measureText(t.s).width+8;c.width=w;c.height=80;x.font='bold 64px Arial';x.fillStyle=t.c;x.fillText(t.s,4,64);
     const h=t.h*1.3,W=h*w/80,m=new THREE.Mesh(new THREE.PlaneGeometry(W,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.material.map.minFilter=THREE.LinearFilter;
     const u=new THREE.Vector3(...t.u),v=new THREE.Vector3(...t.w);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,v,u.clone().cross(v)));const b=new THREE.Vector3(...t.o).addScaledVector(v,h*.3);sc.add(m);return{m,b,grp:t.grp}});
   const W=new THREE.Mesh(new THREE.BufferGeometry(),mat()); sc.add(W);
   const TR=SEL3D.traces.map(([g,a])=>{const l=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x62ad9a,dashSize:2,gapSize:1.4,transparent:true,opacity:.85}));sc.add(l);return{l,g,a}});
-  let t=0, goal=0, az=.62, el0=.42, fit=null, last=0, dirty=true, wt=-1, tm=null, raf=0;
+  // embalagens que passam na máquina (só no "play")
+  const bags=[0,1,2].map(()=>{const g=new THREE.Group(),b=(w,h,d,y,z,c,o)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c,transparent:o<1,opacity:o}));m.position.set(0,y,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x12303f})));g.add(m);return m};
+    const sh=new THREE.Shape([[11,17.95],[28,17.95],[29,19.5],[28,22],[20,25],[10,26.04],[10,25.96]].map(p=>new THREE.Vector2(...p))),eg=new THREE.ExtrudeGeometry(sh,{depth:17,bevelEnabled:false});eg.rotateY(-Math.PI/2);eg.translate(8.5,0,0);
+    const body=new THREE.Mesh(eg,new THREE.MeshBasicMaterial({color:0xbfe6f7,transparent:true,opacity:.9}));body.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg),new THREE.LineBasicMaterial({color:0x2c5c72})));g.add(body);
+    b(17,.08,8.6,26,5.7,0xe8f7fd,.95);g.s=b(17,.1,2.4,26,3.2,0xf08a24,1);g.d=b(4,.12,1.2,26,8.2,0x10161c,1);g.visible=false;sc.add(g);return g});
+  const AZ0=.62, EL0=.42;
+  let t=0, goal=0, az=AZ0, el0=EL0, fit=null, last=0, dirty=true, wt=-1, tm=null, raf=0, ang=0, run=false, xr=false, egg=null, showLbl=false;
   const V=new THREE.Vector3();
+  const ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  function setXray(on){ xr=on; for(const n of N){ const x=on&&(n.grp==='car'||n.grp==='cap'||n.grp==='tam'); n.m.material.transparent=x; n.m.material.opacity=x?.16:1; n.m.material.depthWrite=!x; n.m.renderOrder=x?5:0; n.l.material.color.set(x?0x62ad9a:0x0a1016); } dirty=true; }
+  // nomes mostrados no easter egg (os principais, para caber na Home)
+  const LBL={1:'Gabinete/Carcaça',2:'Capa de proteção',3:'Manípulo',5:'Cintas de teflon',6:'Bloco de aquecimento',8:'Bloco de resfriamento',10:'Correias dentadas',11:'Recartilhada',12:'Datador',15:'Esteira',19:'Motor e redutor',20:'Relé',21:'Micro-ventilador',27:'Tampa traseira',28:'Controlador'};
+  function drawLabels(w,h){ if(!showLbl){ if(lbl.childElementCount) lbl.innerHTML=''; return; }
+    const Q=[]; for(const i in LBL){ V.set(...SEL3D.anchor(+i,t)).project(cam); Q.push({i,x:(V.x+1)/2*w,y:(1-V.y)/2*h}); }
+    for(let r=0;r<30;r++) for(let i=0;i<Q.length;i++) for(let j=0;j<i;j++){ const dx=Q[i].x-Q[j].x, dy=Q[i].y-Q[j].y; if(Math.abs(dx)<70&&Math.abs(dy)<13){ const s=(13-Math.abs(dy))/2*(dy<0?-1:1)||6.5; Q[i].y+=s; Q[j].y-=s; } }
+    lbl.innerHTML=Q.map(q=>'<span style="left:'+Math.max(2,Math.min(w-2,q.x)).toFixed(0)+'px;top:'+Math.max(6,Math.min(h-6,q.y)).toFixed(0)+'px">'+LBL[q.i]+'</span>').join(''); }
+  function egTick(now){ if(!egg) return; const e=(now-egg.t0)/1000;
+    if(egg.k==='spin'){ // gira 360° abrindo, para de frente e mostra os nomes ~3 s
+      az=egg.a0+(AZ0+2*Math.PI-egg.a0)*ez(e/2.6); el0=egg.e0+(EL0-egg.e0)*ez(e/2.6);
+      if(e>=2.6&&!showLbl&&e<5.8){ az=AZ0; el0=EL0; showLbl=true; lbl.classList.add('on'); }
+      if(e>=5.8&&showLbl){ showLbl=false; lbl.classList.remove('on'); goal=0; }
+      if(e>=5.8&&t===0){ egg=null; play.hidden=false; play.classList.add('on'); }
+    } else if(egg.k==='play'){ // ~10 s: embalagens passando, gira para trás com a carcaça em raio-X e volta
+      run=true; ang+=egg.dt;
+      if(e<1.5) az=AZ0;
+      else if(e<4) az=AZ0+Math.PI*ez((e-1.5)/2.5);
+      else if(e<6.5) az=AZ0+Math.PI;
+      else if(e<9) az=AZ0+Math.PI+Math.PI*ez((e-6.5)/2.5);
+      else az=AZ0;
+      el0=EL0-.22*Math.sin(Math.min(1,Math.max(0,(e-1.5)/7.5))*Math.PI);
+      if(e>=1.5&&!xr) setXray(true); if(e>=9&&xr) setXray(false);
+      if(e>=10){ egg=null; run=false; az=AZ0; el0=EL0; bags.forEach(b=>b.visible=false); for(const n of N) if(n.spin) n.o.rotation[n.spin.ax]=0; play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
+    }
+    dirty=true; }
   function frame(now){ raf=0; const dt=Math.min(.05,((now-last)||16)/1000); last=now;
+    if(egg) egg.dt=dt; egTick(now);
     if(t!==goal){ const d=goal-t, s=dt/2.2; t=Math.abs(d)<=s?goal:t+Math.sign(d)*s; dirty=true; }
     const w=box.clientWidth, h=box.clientHeight;
     if(dirty&&w>0&&h>0){ dirty=false;
       const o=SEL3D.offs(t);
-      for(const n of N){ const q=o[n.grp]; n.o.position.set(n.pv[0]+q[0],n.pv[1]+q[1],n.pv[2]+q[2]); }
+      for(const n of N){ const q=o[n.grp]; n.o.position.set(n.pv[0]+q[0],n.pv[1]+q[1],n.pv[2]+q[2]); if(n.spin&&run) n.o.rotation[n.spin.ax]=ang*n.spin.k*2.5; }
       T.forEach(q=>q.m.position.set(q.b.x+o[q.grp][0],q.b.y+o[q.grp][1],q.b.z+o[q.grp][2]));
+      bags.forEach((b,i)=>{ const x=66-((ang*8+i*44+16)%132); b.position.x=x; b.visible=run&&t===0; b.s.visible=x<12; b.d.visible=x<-30; });
       if(wt!==t){ wt=t; W.geometry.dispose(); W.geometry=mesh(SEL3D.wires(t))[0];
         for(const q of TR){ const A=q.g==='ban'?q.a.map((v,i)=>v+o.est[i]):q.a, B=q.a.map((v,i)=>v+o[q.g][i]); q.l.geometry.dispose(); q.l.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...A),new THREE.Vector3(...B)]); q.l.computeLineDistances(); q.l.visible=t>0; } }
       const d=new THREE.Vector3(Math.sin(az)*Math.cos(el0),Math.sin(el0),Math.cos(az)*Math.cos(el0)); cam.position.copy(d); cam.up.set(0,1,0); cam.lookAt(0,0,0); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -779,23 +828,33 @@ function selHero3D(el){
       const k=Math.max((b[0]-a[0])/(w-8),(b[1]-a[1])/(h*.8)), want=[(a[0]+b[0])/2,(a[1]+b[1])/2-h*.085*k,k]; // reserva a faixa de baixo para a seta orbital
       fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want; if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.01)) dirty=true;
       const K=fit[2]; cam.left=fit[0]-w/2*K; cam.right=fit[0]+w/2*K; cam.bottom=fit[1]-h/2*K; cam.top=fit[1]+h/2*K; cam.updateProjectionMatrix(); R.render(sc,cam);
+      drawLabels(w,h);
     }
-    if(t!==goal||dirty) raf=requestAnimationFrame(frame); }
+    if(t!==goal||dirty||egg) raf=requestAnimationFrame(frame); }
   const kick=()=>{ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame); } };
   const ro=new ResizeObserver(()=>{ const w=box.clientWidth,h=box.clientHeight; if(w&&h){ R.setSize(w,h); fit=null; dirty=true; kick(); } }); ro.observe(box);
-  window.selPlay=function(){ if(goal===1&&tm) return; clearTimeout(tm); goal=1; if(calm) t=1; dirty=true; kick();
+  window.selPlay=function(){ if(egg) return; if(goal===1&&tm) return; clearTimeout(tm); goal=1; if(calm) t=1; dirty=true; kick();
     tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:4200); };
-  // arrastar gira a máquina; um toque sem arrastar explode/monta
-  let drag=null, moved=false;
-  box.addEventListener('pointerdown',e=>{ drag=[e.clientX,e.clientY]; moved=false; try{ box.setPointerCapture(e.pointerId); }catch(_){} });
-  box.addEventListener('pointermove',e=>{ if(!drag) return; orb.classList.add('usado'); const dx=e.clientX-drag[0], dy=e.clientY-drag[1]; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; drag=[e.clientX,e.clientY]; if(moved){ az-=dx*.008; el0=Math.max(-.2,Math.min(1.45,el0+dy*.006)); dirty=true; kick(); } });
+  function eggSpin(){ clearTimeout(tm); tm=null; goal=1; egg={k:'spin',t0:performance.now(),a0:az,e0:el0}; kick(); }
+  function eggPlay(){ if(egg) return; clearTimeout(tm); tm=null; goal=0; play.classList.add('rodando'); egg={k:'play',t0:performance.now()}; kick(); }
+  // arrastar gira a máquina; um toque sem arrastar explode/monta; 3 toques seguidos = easter egg
+  let drag=null, moved=false, taps=0, tapT=0;
+  box.addEventListener('pointerdown',e=>{ if(e.target.closest('.sel3d-play')) return; drag=[e.clientX,e.clientY]; moved=false; try{ box.setPointerCapture(e.pointerId); }catch(_){} });
+  box.addEventListener('pointermove',e=>{ if(!drag||egg) return; const dx=e.clientX-drag[0], dy=e.clientY-drag[1]; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; drag=[e.clientX,e.clientY]; if(moved){ orb.classList.add('usado'); az-=dx*.008; el0=Math.max(-.2,Math.min(1.45,el0+dy*.006)); dirty=true; kick(); } });
   ['pointerup','pointercancel'].forEach(x=>box.addEventListener(x,()=>{ drag=null; }));
-  btn.addEventListener('click',e=>{ if(moved){ moved=false; e.stopImmediatePropagation(); e.preventDefault(); return; } clearTimeout(tm); tm=null; window.selPlay(); },true);
+  btn.addEventListener('click',e=>{
+    e.stopImmediatePropagation(); e.preventDefault();
+    if(e.target.closest&&e.target.closest('.sel3d-play')){ if(!play.hidden) eggPlay(); return; }
+    if(moved){ moved=false; return; }
+    if(egg) return;
+    const now=performance.now(); taps=(now-tapT<550)?taps+1:1; tapT=now;
+    if(taps>=3){ taps=0; eggSpin(); return; }
+    clearTimeout(tm); tm=null; window.selPlay(); },true);
+  play.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); if(!play.hidden) eggPlay(); } });
   btn.addEventListener('mouseenter',()=>window.selPlay());
   setTimeout(window.selPlay,700);
   return true;
 }
-
 window.selHero3D=selHero3D;
 </script>
 <script>
