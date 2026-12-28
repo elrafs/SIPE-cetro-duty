@@ -390,7 +390,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 
 /* ===== v01.11: seladora 3D na Home ===== */
 .seladora-iso.tri .sel3d{position:relative}
-.sel3d-orb{position:absolute;z-index:2;left:50%;bottom:1%;width:58%;transform:translateX(-50%);color:#fff;opacity:.42;pointer-events:none;transition:opacity .6s;animation:orbHint 3.2s ease-in-out infinite}
+.sel3d-orb{position:absolute;z-index:2;left:50%;bottom:0;width:62%;transform:translateX(-50%);color:#fff;opacity:.62;pointer-events:none;transition:opacity .6s;animation:orbHint 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(98,173,154,.55))}
 .sel3d-lbl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
 .sel3d-lbl.on{opacity:1}
 .sel3d-lbl svg{position:absolute;inset:0;overflow:visible}
@@ -405,10 +405,13 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 .seladora-iso .sel3d-play path{stroke:none;fill:#fff}
 @keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(98,173,154,.5)}50%{box-shadow:0 0 0 7px rgba(98,173,154,0)}}
 .sel3d-orb svg{display:block;width:100%;height:auto}
-.seladora-iso .sel3d-orb path{stroke:currentColor;stroke-width:2;fill:none}
-.sel3d-orb.usado{opacity:.22;animation:none}
-@keyframes orbHint{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 4px))}}
-@media (prefers-reduced-motion: reduce){.sel3d-orb{animation:none}}
+.seladora-iso .sel3d-orb .arc{stroke:url(#orbG);stroke-width:2.6;stroke-linecap:round;fill:none}
+.seladora-iso .sel3d-orb .brilho{stroke:#62ad9a;stroke-width:3.2;stroke-linecap:round;fill:none;stroke-dasharray:16 220;animation:orbBrilho 2.6s linear infinite}
+.seladora-iso .sel3d-orb .pta{fill:#fff;stroke:none}
+.sel3d-orb.usado{opacity:.38;animation:none}.sel3d-orb.usado .brilho{animation:none;opacity:0}
+@keyframes orbHint{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}}
+@keyframes orbBrilho{from{stroke-dashoffset:236}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.sel3d-orb,.sel3d-orb .brilho{animation:none!important}}
 .seladora-iso.tri .sel3d{width:100%;aspect-ratio:1.1;touch-action:pan-y;cursor:grab}
 .seladora-iso.tri .sel3d:active{cursor:grabbing}
 .seladora-iso.tri canvas{display:block;width:100%!important;height:100%!important}
@@ -764,7 +767,7 @@ function selHero3D(el){
   el.innerHTML=''; el.appendChild(box); el.classList.add('tri');
   // sinalizador: seta orbital de duas pontas, quase transparente, abaixo da máquina (indica que dá para girar)
   const orb=document.createElement('div'); orb.className='sel3d-orb'; orb.setAttribute('aria-hidden','true');
-  orb.innerHTML='<svg viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14 Q100 46 176 14"/><path d="M17 20 L24 14 L32 16"/><path d="M168 16 L176 14 L183 20"/></svg>';
+  orb.innerHTML='<svg viewBox="0 0 200 44" fill="none"><defs><linearGradient id="orbG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs><path class="arc" d="M26 14 Q100 48 174 14"/><path class="brilho" d="M26 14 Q100 48 174 14"/><path class="pta" d="M14 21 L28 11 L31 25 Z"/><path class="pta" d="M186 21 L172 11 L169 25 Z"/></svg>';
   box.appendChild(orb);
   // easter egg: camada de nomes e botão de play
   const lbl=document.createElement('div'); lbl.className='sel3d-lbl'; lbl.setAttribute('aria-hidden','true'); box.appendChild(lbl);
