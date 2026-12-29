@@ -433,11 +433,11 @@ body:not(.mode-refurb) #consBtn{display:none!important}
   <div id="home" class="home-only">
   <section class="hm2" aria-labelledby="hm2t">
     <div class="hm2-hero">
-      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.14 (Beta)</span></span></h2>
+      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.15 (Beta)</span></span></h2>
         <p>Consulte peças e equipamentos, exploda cada máquina em suas peças e monte etiquetas Refurbished.</p>
         <div class="hm2-act">
           <button class="hm2-b pri ico i-find" id="hgoCons" type="button">Consultar peças</button>
-          <a class="hm2-b sec ico i-chat" id="hsug" target="_blank" rel="noopener noreferrer" href="https://teams.microsoft.com/l/chat/0/0?users=lucasrsls@cetro.com.br&amp;message=Sugest%C3%A3o%20para%20o%20Sistema%20Integrado%20de%20Pe%C3%A7as%20e%20Equipamentos%20(v01.14%20Beta)%3A%20">Enviar sugestões</a>
+          <a class="hm2-b sec ico i-chat" id="hsug" target="_blank" rel="noopener noreferrer" href="https://teams.microsoft.com/l/chat/0/0?users=lucasrsls@cetro.com.br&amp;message=Sugest%C3%A3o%20para%20o%20Sistema%20Integrado%20de%20Pe%C3%A7as%20e%20Equipamentos%20(v01.15%20Beta)%3A%20">Enviar sugestões</a>
         </div>
         <p class="hm2-by">by Cetro Duty</p></div>
       <div class="hm2-art"><button class="clip-btn" type="button" id="selBtn" aria-label="Montar ou explodir a seladora" title="Clique para explodir ou montar"><div class="seladora-iso" data-modo="hero" role="img" aria-label="Vista explodida animada de uma seladora contínua"></div></button></div>
@@ -451,7 +451,8 @@ body:not(.mode-refurb) #consBtn{display:none!important}
       <div id="dash" class="card"></div>
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
-        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.14 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.15 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+          <li><b>Componentes de churrasqueira (v01.15):</b> após pesquisa, cada churrasqueira lista os componentes prováveis do seu combustível — termômetro de tampa ("reloginho"), acendedores, ignitor infravermelho (Elite, Ultra, Nashville, IR 2000), regulador de gás (padrão BR; padrão US nas Char-Broil importadas) e knob de gás nas a gás; grelha com caixa coletora e porta-grelha nas a carvão. Controlador de temperatura, termopar e exaustor saíram da lista delas.</li>
           <li><b>Churrasqueiras por combustível (v01.14):</b> cada churrasqueira mostra se é 🔥 a gás, 🪵 a carvão/lenha ou híbrida. Grelhas da Char-Broil a gás não aparecem mais nas a carvão; ignitor e acendedores só nas a gás; grelha com caixa coletora e porta-grelha nas a carvão. Peças do forno a carvão Supreme e das versões de embutir da IR 2000 e Gas2Coal agora caem em "Do modelo".</li>
           <li><b>Porcentagens só com equipamentos da Cetro Duty (v01.13):</b> agora são 1.392 equipamentos: 63,58% com peças do modelo e 86,06% somando família.</li>
           <li><b>Surpresa na Home (v01.12):</b> a seladora 3D guarda um segredo para quem for curioso. 🥚</li>
@@ -1768,7 +1769,14 @@ const CHURR_MODELO={ // peças que citam o próprio modelo (vão para "Do modelo
   MQ001183:['PC007639','PC007640'], MQ001184:['PC007639','PC007640'],
   MQ001181:['PC009764'], MQ001182:['PC009764'],
   MQ001103:['PC007561','PC103626','PC007216','PC007217','PC007560','PC007567','PC103627'] };
-const CHURR_GAS=['UC007054','PC007218','PC007229'];       // ignição/acendedores (gás)
+// Pesquisa de componentes (dez/2026): churrasqueira a gás = queimadores, registro/válvula, knob, ignição (piezo/eletrônica),
+// regulador + mangueira, termômetro de tampa; a carvão = grelha, braseiro/coletor de cinzas, respiros, termômetro de tampa.
+// Controlador de temperatura, termopar e exaustor de cozinha não fazem parte dessas churrasqueiras (saem da lista delas).
+const CHURR_GAS=['PC007218','PC007229','PC008244','PC007230','PC007233']; // acendedores piezo, regulador de gás padrão BR, knob de gás (conferir)
+const CHURR_INFRA=new Set(['MQ001565','MQ001567','MQ001569','MQ001183','MQ001184']); // Elite, Ultra, Nashville (infrared) e IR 2000
+const CHURR_US=new Set(['MQ001179','MQ001180','MQ001181','MQ001182','MQ001183','MQ001184']); // Char-Broil importadas: regulador padrão US
+const CHURR_TAMPA=['PC007217','PC007231'];                 // termômetro de tampa ("reloginho") bimetálico
+const CHURR_FORA=new Set(['PC001716','PC001717','PC001718','PC001720','PC006316','PC007891','PC008360','PC004295','PC006250','PC006172']);
 const CHURR_CARVAO=['UC005738','UC005385'];                // grelha 20x50 com caixa coletora, porta-grelha
 const CHURR_TODAS=['UC003975'];                            // grelha inox 10 cm
 const CHURR_SO_GAS=new Set(['PC007639','PC007640','PC009764']); // grelhas Charbroil de linha a gás/híbrida
@@ -1782,7 +1790,9 @@ const CHURR_SO_GAS=new Set(['PC007639','PC007640','PC009764']); // grelhas Charb
     all.forEach(g=>{ if(r[g]) r[g]=r[g].filter(o=>!/FORNO DE PIZZA/.test(norm(o.d))); }); // peça de forno de pizza não é de churrasqueira
     if(f==='carvao'||f==='indef') all.forEach(g=>{ if(r[g]) r[g]=r[g].filter(o=>!CHURR_SO_GAS.has(o.c)); });
     // 3) genéricas por combustível (composição provável)
-    const add=[...(f==='gas'||f==='hibrida'?CHURR_GAS:[]),...(f==='carvao'||f==='hibrida'?CHURR_CARVAO:[]),...CHURR_TODAS];
+    r.coc=r.coc.filter(o=>!CHURR_FORA.has(o.c));
+    const g=(f==='gas'||f==='hibrida');
+    const add=[...CHURR_TAMPA,...(g?CHURR_GAS:[]),...(g&&CHURR_INFRA.has(c)?['UC007054']:[]),...(g&&CHURR_US.has(c)?['PC007251','PC007250']:[]),...(f==='carvao'||f==='hibrida'?CHURR_CARVAO:[]),...CHURR_TODAS];
     add.forEach(k=>{ if(!all.some(g=>r[g]&&has(r[g],k))){ const o=obj(k); if(o) r.coc.push(o); } });
     if(f==='carvao') r.coc=r.coc.filter(o=>!/\bGAS\b|QUEIMADOR|IGNI|ACENDEDOR/.test(norm(o.d)));
     return r; }; })();
@@ -1796,6 +1806,7 @@ function drawXP(m,box,btn,card){
     const LK=linksFor(m.code); const lkInfo=new Map(LK.map(l=>[l.pc,l]));
     r.man=LK.map(l=>BYCODE[l.pc]).filter(Boolean);
     ['t1','sim','t2','t3','med','sup','envset','pneu','coc','pwr','cust','dig','uc'].forEach(k=>{ r[k]=r[k].filter(o=>!lkInfo.has(o.c)); });
+    const COC_T=r.fuel?'Componentes prováveis (churrasqueira)':'Composição provável (cocção)', COC_D=r.fuel?(r.fuel==='carvao'?'termômetro de tampa, grelha com caixa coletora, porta-grelha — genéricos de churrasqueira a carvão, conferir':r.fuel==='indef'?'termômetro de tampa e grelha — só o que serve em qualquer churrasqueira, conferir':'termômetro de tampa, acendedor/ignitor, regulador de gás, knob — genéricos de churrasqueira a gás, conferir'):'ignição/acendedor, gás, controle e medição de temperatura, exaustor, grelhas — genéricos de forno, churrasqueira e fritadeira';
     const groups=[['man','Vinculados manualmente','adicionados por técnicos',true],['t1','Do modelo','a peça cita este modelo (nome Cetro ou do fabricante)',true],
                   ['sim','Modelos semelhantes','outra variante do mesmo modelo (ex.: CASM 1000 SS para uma CASM 1000) — provavelmente serve, conferir',false],
                   ['t2','Da mesma família','outros modelos da família (ex.: SA800, SA900 e SA1200 para uma CASM 1000) — conferir compatibilidade',false],
@@ -1803,7 +1814,7 @@ function drawXP(m,box,btn,card){
                   ['envset','Conjunto de envase','êmbolo, camisa, anéis TC e O-ring, cânula, bicos, gaxetas e válvulas de retenção — genéricos de envasadora',false],
                   ['med','Pela medida (conferir)','consumíveis de selagem (resistência, teflon, borracha) com o mesmo comprimento de barra desta seladora',false],
                   ['sup','Pelo tipo de impressão','fita ribbon nos datadores hot stamping, cartucho nos inkjet/handjet e tinta sólida pela largura em mm',false],
-                  ['coc','Composição provável (cocção)','ignição/acendedor, gás, controle e medição de temperatura, exaustor, grelhas — genéricos de forno, churrasqueira e fritadeira',false],
+                  ['coc',COC_T,COC_D,false],
                   ['pneu','Sistema pneumático','cilindros, válvulas, solenoides, reguladores/lubrifil, manômetros, conexões, botoeiras — genéricos',false],
                   ['pwr','🔌 Alimentação elétrica (provável)','cabo de força tripolar 2P+T para tomada monofásica — '+(r.amp===20?'20A (equipamento de aquecimento/potência alta)':'10A')+'. Confira a potência na plaqueta',false],
                   ['cust','Customização do escoamento','micro motores, fontes colmeia 12V, controladores PWM / SCR-1 e peças de funil, calha e bocal',false],
