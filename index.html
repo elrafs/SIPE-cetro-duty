@@ -1325,7 +1325,7 @@ function setCatalog(rows){
   MQ = DB.filter(o=>o.c.startsWith('MQ')); PARTS = DB.filter(o=>!o.c.startsWith('MQ')&&!o.c.startsWith('CB'));
   SEARCHABLE = DB.filter(o=>!o.c.startsWith('CB')); // CB = combinações (casamento de equipamentos), fora das sugestões
   XP_READY=false; REVFAM=null;
-  ALIAS_IDX=0; clearTimeout(ALIAS_TM); ALIAS_TM=setTimeout(indexAliases,1200);
+  ALIAS_IDX=0; clearTimeout(ALIAS_TM); ALIAS_TM=setTimeout(()=>{ (window.requestIdleCallback||setTimeout)(indexAliases); },2600); // depois da animação do anel (evita engasgo)
   document.getElementById('baseInfo').textContent = MQ.length.toLocaleString('pt-BR')+' máquinas · '+PARTS.length.toLocaleString('pt-BR')+' peças/itens';
 }
 
