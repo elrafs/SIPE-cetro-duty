@@ -424,6 +424,17 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 .xp .pqref{margin:8px 0;font-size:.86rem}.xp .pqref summary{cursor:pointer;font-weight:700;color:var(--pri)}
 .xp .pqref ul{margin:6px 0 0;padding-left:18px}.xp .pqref li{margin:4px 0}.xp .pqref a{color:var(--pri);word-break:break-word}
 .xp .pqref small{color:var(--mut)}
+
+/* v01.16: pop-up das porcentagens mais largo e com respiro */
+.modal .box.pbox{max-width:620px;width:94%;padding:22px 26px;line-height:1.6}
+.pbox h3{display:block;margin:18px 0 4px;font-size:15px}
+.pbox h3 .dot{vertical-align:-1px;margin-right:6px}
+.pbox h3 small{display:inline-block;margin-left:6px}
+.pbox .pbar{height:30px;margin:14px 0 8px;font-size:12.5px}
+.pbox .pbar div{padding:0 6px}
+.pbox .pbar .stiny{font-size:0}
+.pbox .plegend{gap:8px 18px;margin-bottom:8px}
+.pbox .plegend b{color:var(--ink,#1f1633);margin-left:2px}
 </style>
 </head>
 <body>
@@ -548,8 +559,8 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 <div class="modal" id="pctModal"><div class="box pbox">
   <h2 style="margin:0 0 6px;font-size:16px;color:var(--pri);display:flex;justify-content:space-between">Entenda as porcentagens <button class="ghost" id="pctClose" style="color:var(--mut);font-size:18px">✕</button></h2>
   <p>As porcentagens medem quantos equipamentos o sistema conseguiu ligar a pelo menos uma peça pelo cruzamento automático.</p>
-  <div class="pbar"><div class="seg1" style="width:67.35%"><span class="sv" data-k="p1">67,35</span>%</div><div class="seg2" style="width:23.89%">+<span class="sv" data-k="p2">23,89</span>%</div><div class="seg3" style="width:8.77%"><span class="sv" data-k="p3">8,77</span>%</div></div>
-  <div class="plegend"><span><i class="d1"></i>Do modelo</span><span><i class="d2"></i>Só da família</span><span><i class="d3"></i>Sem peças</span></div>
+  <div class="pbar"><div class="seg1" style="width:67.35%"><span class="sv" data-k="p1">67,35</span>%</div><div class="seg2" style="width:23.89%">+<span class="sv" data-k="p2">23,89</span>%</div><div class="seg3 stiny" style="width:8.77%"><span class="sv" data-k="p3">8,77</span>%</div></div>
+  <div class="plegend"><span><i class="d1"></i>Do modelo <b><span class="sv" data-k="p1">67,35</span>%</b></span><span><i class="d2"></i>Só da família <b>+<span class="sv" data-k="p2">23,89</span>%</b></span><span><i class="d3"></i>Sem peças <b><span class="sv" data-k="p3">8,77</span>%</b></span></div>
   <h3>A base da conta</h3>
   <p>A planilha tem <b>6.388</b> códigos MQ. Muitos são o mesmo equipamento em versões recondicionadas: MQ000610-RA, -RB, -RC e -RD são todos a MQ000610. Juntando essas versões, sobram <b>1.369 equipamentos da Cetro Duty em comercialização</b>, e é sobre esse número que as porcentagens são calculadas.</p>
   <h3><span class="dot d1"></span><span class="sv" data-k="p1">67,35</span>% do modelo <small>(<span class="sv" data-k="n1">922</span> equipamentos)</small></h3>
@@ -1516,7 +1527,7 @@ function statPct(){ const f=v=>v.toFixed(2).replace('.',','), n=STATS.n||1, p1=1
     n1:STATS.a1.toLocaleString('pt-BR'),n12:STATS.a12.toLocaleString('pt-BR'),n3:(STATS.n-STATS.a12).toLocaleString('pt-BR'),quando:STATS.quando}; }
 function applyStats(){ const SP=statPct();
   document.querySelectorAll('.sv').forEach(e=>{ if(SP[e.dataset.k]!==undefined) e.textContent=SP[e.dataset.k]; });
-  const segs=document.querySelectorAll('.pbar>div'); [SP.w1,SP.w2,SP.w3].forEach((w,i)=>{ if(segs[i]){ segs[i].style.width=w+'%'; segs[i].dataset.w=w+'%'; } });
+  const segs=document.querySelectorAll('.pbar>div'); [SP.w1,SP.w2,SP.w3].forEach((w,i)=>{ if(segs[i]){ segs[i].style.width=w+'%'; segs[i].dataset.w=w+'%'; segs[i].classList.toggle('stiny',w<14); } });
   delete document.getElementById('dash').dataset.ok; if(MODE==='home') drawDash(); }
 let STATS_BUSY=false;
 // Máquinas que não são da Cetro Duty (ficam fora das porcentagens).
