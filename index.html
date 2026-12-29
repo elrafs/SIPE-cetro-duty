@@ -1054,7 +1054,7 @@ function heroCont(el,btn,calm){
   const kick=()=>{ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame); } };
   const ro=new ResizeObserver(()=>{ const w=box.clientWidth,h=box.clientHeight; if(w&&h){ R.setSize(w,h); fit=null; dirty=true; kick(); } }); ro.observe(box);
   const selPlay=function(){ if(egg) return; if(goal===1&&tm) return; clearTimeout(tm); goal=1; if(calm) t=1; dirty=true; kick();
-    tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:4200); };
+    tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:4400); };
   function eggSpin(){ ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=1; egg={k:'spin',t0:performance.now(),a0:az,e0:el0}; kick(); }
   function eggPlay(){ if(egg) return; ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=0; play.classList.add('rodando'); egg={k:'play',t0:performance.now()}; kick(); }
   // arrastar gira a máquina; um toque sem arrastar explode/monta; 3 toques seguidos = easter egg
@@ -1203,7 +1203,7 @@ function heroVac(el,btn,calm){
   const kick=()=>{ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame); } };
   const ro=new ResizeObserver(()=>{ const w=box.clientWidth,h=box.clientHeight; if(w&&h){ R.setSize(w,h); fit=null; dirty=true; kick(); } }); ro.observe(box);
   const selPlay=function(){ if(egg) return; if(goal===1&&tm) return; clearTimeout(tm); goal=1; if(calm) t=1; dirty=true; kick();
-    tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:5200); };
+    tm=setTimeout(()=>{ goal=0; if(calm) t=0; tm=null; dirty=true; kick(); }, calm?2500:6400); };
   function eggSpin(){ ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=1; egg={k:'spin',t0:performance.now(),a0:az,e0:el0}; kick(); }
   function eggPlay(){ if(egg) return; ind.classList.add('fora'); clearTimeout(tm); tm=null; goal=0; play.classList.add('rodando'); egg={k:'play',t0:performance.now()}; kick(); }
   let drag=null, moved=false, taps=0, tapT=0;
