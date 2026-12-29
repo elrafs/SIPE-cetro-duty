@@ -450,7 +450,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
         <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.13 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
-          <li><b>Só máquinas da Duty nas porcentagens (v01.13):</b> os 16 misturadores de carne pertencem à CetroX e saíram da conta. Agora são 1.392 equipamentos: 63,58% com peças do modelo e 86,06% somando família.</li>
+          <li><b>Porcentagens só com equipamentos da Cetro Duty (v01.13):</b> agora são 1.392 equipamentos: 63,58% com peças do modelo e 86,06% somando família.</li>
           <li><b>Surpresa na Home (v01.12):</b> a seladora 3D guarda um segredo para quem for curioso. 🥚</li>
           <li><b>Seladora em 3D na Home (v01.11):</b> a ilustração da Home virou um modelo 3D da seladora contínua, que desmonta e monta peça por peça ao abrir, ao voltar para a Home, ao passar o mouse e ao tocar. Arraste para girar (o ícone 360° no canto indica isso). Em aparelhos sem 3D, continua a ilustração anterior.</li>
           <li><b>Impressão limpa (v01.10):</b> a etiqueta impressa não leva mais o link/endereço que o navegador colocava; data e hora e o nome do sistema agora saem no topo pelo próprio SIPE.</li>
@@ -538,7 +538,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
   <div class="pbar"><div class="seg1" style="width:63.58%"><span class="sv" data-k="p1">63,58</span>%</div><div class="seg2" style="width:22.49%">+<span class="sv" data-k="p2">22,49</span>%</div><div class="seg3" style="width:13.94%"><span class="sv" data-k="p3">13,94</span>%</div></div>
   <div class="plegend"><span><i class="d1"></i>Do modelo</span><span><i class="d2"></i>Só da família</span><span><i class="d3"></i>Sem peças</span></div>
   <h3>A base da conta</h3>
-  <p>A planilha tem <b>6.388</b> códigos MQ. Muitos são o mesmo equipamento em versões recondicionadas: MQ000610-RA, -RB, -RC e -RD são todos a MQ000610. Juntando essas versões, sobram 1.408 equipamentos distintos; tirando os 16 misturadores de carne, que são da CetroX e não da Duty, ficam <b>1.392 equipamentos</b>, e é sobre esse número que as porcentagens são calculadas.</p>
+  <p>A planilha tem <b>6.388</b> códigos MQ. Muitos são o mesmo equipamento em versões recondicionadas: MQ000610-RA, -RB, -RC e -RD são todos a MQ000610. Juntando essas versões, sobram <b>1.392 equipamentos da Cetro Duty</b>, e é sobre esse número que as porcentagens são calculadas.</p>
   <h3><span class="dot d1"></span><span class="sv" data-k="p1">63,58</span>% do modelo <small>(<span class="sv" data-k="n1">885</span> equipamentos)</small></h3>
   <p>São os equipamentos que têm pelo menos uma peça que cita o próprio modelo. Essa peça pode citar o nome Cetro (CASM 1000), o do fabricante (SA1000), um vínculo aprendido no Cetro Parts (CPVS C = SVC380) ou o próprio código MQ. Também conta aqui quem só tem peças de um <b>modelo semelhante</b> (outra variante do mesmo modelo, como CASM 1000 SS para uma CASM 1000). É o nível mais confiável.</p>
   <h3><span class="dot d2"></span><span class="sv" data-k="p12">86,06</span>% modelo + família <small>(<span class="sv" data-k="n12">1.198</span> equipamentos)</small></h3>
@@ -553,7 +553,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
     <li><b>Seladoras com nome diferente do usado nas peças (24):</b> a máquina tem um nome e as peças usam outro código, e ainda não existe uma equivalência ligando os dois.</li>
     <li><b>Cadastros genéricos:</b> "MÁQUINA ADQUIRIDA DE TERCEIROS", por exemplo.</li>
   </ul>
-  <div class="hint" style="margin-top:10px">Números calculados <span class="sv" data-k="quando">na versão v01.13 (Beta) do cruzamento automático, sem os 16 misturadores de carne da CetroX</span>.</div>
+  <div class="hint" style="margin-top:10px">Números calculados <span class="sv" data-k="quando">na versão v01.13 (Beta) do cruzamento automático</span>.</div>
 </div></div>
 <div class="modal" id="modal"><div class="box"><p style="margin-top:0">Limpar a etiqueta? O equipamento, o status e os requisitos serão apagados.</p><div class="row"><button id="mNo">Cancelar</button><button class="pri" id="mYes" style="background:var(--bad);border-color:var(--bad)">Apagar</button></div></div></div>
 
@@ -1497,7 +1497,7 @@ let MODE='home', DASH_ANIM=true; // animação completa do anel só na abertura 
    Valor inicial: calculado na geração desta versão. Com INTEGRACAO.modo='api', o sistema tenta
    GET {base}/estatisticas -> {"total":1408,"doModelo":885,"modeloFamilia":1198,"calculadoEm":"2026-11-26T03:00:00"};
    se a API não tiver esse endpoint, recalcula em segundo plano no navegador, sem travar a tela. */
-const STATS={n:1392, a1:885, a12:1198, quando:'na versão v01.13 (Beta) do cruzamento automático, sem os 16 misturadores de carne da CetroX'};
+const STATS={n:1392, a1:885, a12:1198, quando:'na versão v01.13 (Beta) do cruzamento automático'};
 function statPct(){ const f=v=>v.toFixed(2).replace('.',','), n=STATS.n||1, p1=100*STATS.a1/n, p12=100*STATS.a12/n;
   return {p1:f(p1),p12:f(p12),p2:f(p12-p1),p3:f(100-p12),w1:+p1.toFixed(2),w12:+p12.toFixed(2),w2:+(p12-p1).toFixed(2),w3:+(100-p12).toFixed(2),
     n1:STATS.a1.toLocaleString('pt-BR'),n12:STATS.a12.toLocaleString('pt-BR'),n3:(STATS.n-STATS.a12).toLocaleString('pt-BR'),quando:STATS.quando}; }
@@ -1506,7 +1506,7 @@ function applyStats(){ const SP=statPct();
   const segs=document.querySelectorAll('.pbar>div'); [SP.w1,SP.w2,SP.w3].forEach((w,i)=>{ if(segs[i]){ segs[i].style.width=w+'%'; segs[i].dataset.w=w+'%'; } });
   delete document.getElementById('dash').dataset.ok; if(MODE==='home') drawDash(); }
 let STATS_BUSY=false;
-// Máquinas que não são da Cetro Duty (ficam fora das porcentagens). 16 misturadores de carne são da CetroX.
+// Máquinas que não são da Cetro Duty (ficam fora das porcentagens).
 const FORA_DUTY=new Set(['MQ001147','MQ001353','MQ001354','MQ001447','MQ001448','MQ001449','MQ001450','MQ001451','MQ001452','MQ001453','MQ001454','MQ001455','MQ001456','MQ001457','MQ001458','MQ001459']);
 function computeStatsBg(){ if(STATS_BUSY) return; STATS_BUSY=true; xpReady();
   const all=XP.machines().filter(m=>!FORA_DUTY.has(m.c)); let i=0,a1=0,a12=0;
