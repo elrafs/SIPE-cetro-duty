@@ -391,6 +391,15 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 /* ===== v01.11: seladora 3D na Home ===== */
 .seladora-iso.tri .sel3d{position:relative}
 .seladora-iso.tri{position:relative}
+.sel3d-som{position:absolute;width:150px;height:75px;transform:translate(-50%,-50%);pointer-events:none;z-index:3;opacity:0}
+.sel3d-som.on{opacity:1}
+.seladora-iso .sel3d-som path{fill:none;stroke:#d9f2ff;stroke-width:2.6;stroke-linecap:round;opacity:0}
+.sel3d-som svg{width:100%;height:100%;overflow:visible}
+.sel3d-som.on .e path{animation:somE .9s ease-out forwards}.sel3d-som.on .d path{animation:somD .9s ease-out forwards}.sel3d-som.on .c path{animation:somC 1s ease-out forwards}
+.sel3d-som.on path:nth-child(2){animation-delay:.12s}.sel3d-som.on path:nth-child(3){animation-delay:.24s}
+@keyframes somE{0%{opacity:0;transform:translateX(8px)}30%{opacity:.95}100%{opacity:0;transform:translateX(-10px)}}
+@keyframes somD{0%{opacity:0;transform:translateX(-8px)}30%{opacity:.95}100%{opacity:0;transform:translateX(10px)}}
+@keyframes somC{0%{opacity:0;transform:translateY(6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
 .sel3d-dots{position:absolute;right:8px;top:8px;z-index:5;display:flex;gap:7px}
 .sel3d-dots span{width:8px;height:8px;border-radius:50%;background:rgba(201,198,211,.35);cursor:pointer;transition:background .3s,transform .3s}
 .sel3d-dots span.on{background:#62ad9a;transform:scale(1.15)}
@@ -457,7 +466,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
   <div id="home" class="home-only">
   <section class="hm2" aria-labelledby="hm2t">
     <div class="hm2-hero">
-      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.17 (Beta)</span></span></h2>
+      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.18 (Beta)</span></span></h2>
         <p>Consulte peças e equipamentos, exploda cada máquina em suas peças e monte etiquetas Refurbished.</p>
         <div class="hm2-act">
           <button class="hm2-b pri ico i-find" id="hgoCons" type="button">Consultar peças</button>
@@ -475,7 +484,8 @@ body:not(.mode-refurb) #consBtn{display:none!important}
       <div id="dash" class="card"></div>
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
-        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.17 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.18 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+          <li><b>Animação da seladora a vácuo (v01.18):</b> ajustes finos no movimento da câmera e no raio-X da seladora a vácuo da Home.</li>
           <li><b>Seladora a vácuo em 3D na Home (v01.17):</b> a Home agora alterna entre a seladora contínua e a seladora a vácuo CCVS 600 3SB T (MQ001013), trocando a cada vez que você volta para a Home; os pontinhos no canto trocam na hora. Ela também desmonta peça por peça, gira ao arrastar e tem o seu segredo… 😉</li>
           <li><b>Pesquisa na internet (v01.16):</b> máquinas que ainda não têm peças oficiais mostram as peças semelhantes que o motor de buscas encontrou (com o que adaptar) e as referências da internet (site Cetro, fabricantes, manuais). Serras de fita SFO saíram da conta das porcentagens (comercialização encerrada), mas continuam na busca. As peças do modelo e da família encontradas na pesquisa foram aprovadas e ligadas: 67,35% do modelo e 91,23% somando família.</li>
           <li><b>Componentes de churrasqueira (v01.15):</b> após pesquisa, cada churrasqueira lista os componentes prováveis do seu combustível — termômetro de tampa ("reloginho"), acendedores, ignitor infravermelho (Elite, Ultra, Nashville, IR 2000), regulador de gás (padrão BR; padrão US nas Char-Broil importadas) e knob de gás nas a gás; grelha com caixa coletora e porta-grelha nas a carvão. Controlador de temperatura, termopar e exaustor saíram da lista delas.</li>
@@ -875,7 +885,7 @@ node(24,'car');box(-.5,4.5,17.5,22.5,29.6,34.6,AZSW);cyl('z',2,20,3.4,35.5,36.2,
 node(24,'car',{spin:{ax:'z',c:[2,20,0],k:0},chave:true});cyl('z',2,20,2.2,36.2,37,VERM,26);box(1.3,2.7,17.1,22.9,37,38.2,VERM);quad([[1.75,21.2,38.22],[2.25,21.2,38.22],[2.25,22.7,38.22],[1.75,22.7,38.22]],[0,0,1],'#ffffff',false);
 
 // 23 TAMPA TRASEIRA + 11 CABO
-node(23,'ttr');chapa('z',-35.5,-34.72,[-35.9,35.9,11.2,YT-.2],[VX-6,VX+6,15,27]);for(let i=0;i<5;i++)box(VX-6,VX+6,16.6+i*2,17+i*2,-35.4,-34.9,INOX_D);for(const x of[-33.5,33.5])for(const y of[13.6,61.4])cyl('z',x,y,.8,-35.9,-35.5,BLK,10);
+node(23,'ttr');chapa('z',-35.5,-34.72,[-35.9,35.9,11.2,YT-.2],[VX-6,VX+6,15,27]);node(23,'ttr',{grade:true});for(let i=0;i<5;i++)box(VX-6,VX+6,16.6+i*2,17+i*2,-35.4,-34.9,INOX_D);node(23,'ttr');for(const x of[-33.5,33.5])for(const y of[13.6,61.4])cyl('z',x,y,.8,-35.9,-35.5,BLK,10);
 node(11,'ttr');cyl('z',29,17,1.8,-37.6,-35.5,BLK,16);tubo([[29,17,-37.4],[29.5,16,-42],[23,11.5,-46],[11,11.2,-45]],.7,BLK,8);box(6,11,9.8,12.6,-46.8,-43.2,DARK);for(const z of[-46,-44])cyl('x',11.2,z,.32,3.8,6,PRATA,8);
 
 // 14 PAINEL
@@ -1067,7 +1077,7 @@ function heroCont(el,btn,calm){
 }
 /* ===== v01.17: seladora a vácuo CCVS 600 3SB T (MQ001013) em 3D na Home =====
    Modelo feito por Lucas R. S. L. Surita (@el.rafs) com o Claude, em chat próprio, e trazido para o SIPE.
-   Alterna com a seladora contínua. A embalagem com o bife só aparece no easter egg (3 toques → nomes → play, 12 s). */
+   Alterna com a seladora contínua. A embalagem com o bife só aparece no easter egg (3 toques → nomes → play, 15 s). */
 function heroVac(el,btn,calm){
   if(typeof SELV==='undefined') return null;
   const S=SELV;
@@ -1082,6 +1092,9 @@ function heroVac(el,btn,calm){
   const lbl=document.createElement('div'); lbl.className='sel3d-lbl'; lbl.setAttribute('aria-hidden','true'); box.appendChild(lbl);
   const play=document.createElement('span'); play.className='sel3d-play'; play.setAttribute('role','button'); play.setAttribute('tabindex','0'); play.setAttribute('aria-label','Ver o ciclo de vácuo'); play.title='Ver o ciclo de vácuo';
   play.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg>'; play.hidden=true; box.appendChild(play);
+  const som=document.createElement('div'); som.className='sel3d-som'; som.setAttribute('aria-hidden','true');
+  som.innerHTML='<svg viewBox="-80 -40 160 80"><g class="e"><path d="M-22 -10 Q-30 0 -22 10"/><path d="M-34 -17 Q-46 0 -34 17"/><path d="M-47 -24 Q-63 0 -47 24"/></g><g class="d"><path d="M22 -10 Q30 0 22 10"/><path d="M34 -17 Q46 0 34 17"/><path d="M47 -24 Q63 0 47 24"/></g><g class="c"><path d="M-8 -14 L-12 -30"/><path d="M0 -16 L0 -34"/><path d="M8 -14 L12 -30"/></g></svg>';
+  som.addEventListener('animationend',e=>{ if(e.target.closest('.c')) som.classList.remove('on'); }); box.appendChild(som);
   const sc=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,-900,900);
   const mesh=polys=>{const p=[],c=[],l=[];for(const f of polys){if(!f.soLinha){const k=S.shade(f.c,S.normal(f.v));for(let i=1;i<f.v.length-1;i++)for(const v of[f.v[0],f.v[i],f.v[i+1]]){p.push(...v);c.push(...k)}}f.v.forEach((v,i)=>{if(f.e[i])l.push(...v,...f.v[(i+1)%f.v.length])})}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(l,3));return[g,e]};
@@ -1112,11 +1125,11 @@ function heroVac(el,btn,calm){
   // ciclo de vácuo (segundos do modelo original; no play roda ~1,8x mais rápido)
     function ciclo(c){const f=(a,b)=>sm(a,b,c),i=[1.2,3.2,4.4,8.4,10.6,12,14,15.4,18.5].findIndex(q=>c<q);return{i,tampa:-.72*(1-f(3.2,4.4)+f(14,15.4)),ent:f(1.2,3.2),vac:f(4.6,8.2)*(1-f(12,14)),sobe:1.95*f(8.4,8.9)*(1-f(11.6,12)),quente:f(8.9,9.2)*(1-f(10.5,11.4)),cola:-.06*f(4.6,8)*(1-f(12,12.2))+f(12.2,13.8),solda:c>9.6,trava:1-f(4.4,4.7)+f(13.6,14),led:i==3?0:i==4?1:i==5?2:i==6?3:-1,num:i==3?Math.ceil(30*(8.4-c)/4):i==4?Math.max(0,(10.6-c)).toFixed(1):i==5?Math.max(0,12-c).toFixed(1):'30'}}
   const AZ0=.62, EL0=.42;
-  let t=0, goal=0, az=AZ0, el0=EL0, fit=null, last=0, dirty=true, wt=-1, tm=null, raf=0, ang=0, live=false, cc=0, post=-1, xr=false, egg=null, showLbl=false;
+  let t=0, goal=0, az=AZ0, el0=EL0, fit=null, last=0, dirty=true, wt=-1, tm=null, raf=0, ang=0, live=false, cc=0, post=-1, foco=null, xr=false, egg=null, showLbl=false;
   const V=new THREE.Vector3();
   const ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
   const XG=['car','ttr','cam','gua','pan'];
-  function look(n){ const x=xr&&XG.includes(n.grp)&&!n.vidro&&n.part!==27, v=n.vidro||x; n.m.material.transparent=v; n.m.material.opacity=n.vidro?.24:x?.14:1; n.m.material.depthWrite=!v; n.m.renderOrder=v?5:0; n.l.material.color.set(n.vidro?0xaadfff:x?0x62ad9a:0x0a1016); }
+  function look(n){ const x=xr&&XG.includes(n.grp)&&!n.vidro&&n.part!==27, v=n.vidro||x; n.m.material.transparent=v; n.m.material.opacity=n.vidro?.24:x?.1:1; n.m.material.depthWrite=!v; n.m.renderOrder=v?5:0; n.l.material.color.set(n.vidro?0xaadfff:x?0x62ad9a:0x0a1016); n.l.material.transparent=x; n.l.material.opacity=x?.32:1; }
   function setXray(on){ xr=on; N.forEach(look); dirty=true; }
   N.forEach(look);
   const LBL={1:'Rodízios',3:'Bombas de vácuo',5:'Transformadores',8:'Ventoinha',9:'Válvulas solenoides',12:'Carcaça inox',14:'Painel e vacuômetro',15:'Placa eletrônica',16:'Cuba (câmara)',17:'Pistões',18:'Barras de selagem',19:'Silicone',21:'Tampa de acrílico',23:'Tampa traseira',26:'Guarnição'};
@@ -1139,18 +1152,18 @@ function heroVac(el,btn,calm){
       if(e>=SP&&!showLbl&&e<SP+3.2){ az=AZ0; el0=EL0; showLbl=true; lbl.classList.add('on'); }
       if(e>=SP+3.2&&showLbl){ showLbl=false; lbl.classList.remove('on'); goal=0; }
       if(e>=SP+3.2&&t===0){ egg=null; play.hidden=false; play.classList.add('on'); indHide(); }
-    } else if(egg.k==='play'){ // 12 s: a embalagem entra e a tampa fecha; vácuo com giro de 180° para a traseira em raio-X (~3 s);
-      // volta de frente normal; o ar volta, a trava e a tampa abrem; a embalagem enrugada sai dando um 360°, a tampa fecha e ela some
+    } else if(egg.k==='play'){ // 15 s: entra a embalagem e a tampa fecha; gira para a traseira em raio-X com zoom na ventoinha (vácuo);
+      // volta pela frente com a câmera alta mostrando a selagem e o saco enrugando; câmera volta, a tampa abre com o "pfff";
+      // a embalagem sai, fica em pé mostrando o vácuo, deita, a tampa fecha, ela some e tudo volta à posição original
       live=true; ang+=egg.dt;
-      cc=e<3?e*4.4/3:e<7.8?4.4+(e-3)*2:Math.min(15.4,14+(e-7.8)*1.4); post=e>=8.8?e-8.8:-1;
-      if(e<2.8) az=AZ0;
-      else if(e<4) az=AZ0+Math.PI*ez((e-2.8)/1.2);
-      else if(e<6.6) az=AZ0+Math.PI;
-      else if(e<7.6) az=AZ0+Math.PI*(1+ez((e-6.6)/1));
-      else az=AZ0;
-      el0=EL0+.12*Math.sin(Math.PI*Math.min(1,e/12));
-      const x=e>=3.6&&e<6.6; if(x!==xr) setXray(x);
-      if(e>=12){ egg=null; live=false; cc=0; post=-1; indHide(); az=AZ0; el0=EL0; sacF=-1; if(xr) setXray(false); play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
+      cc=e<2.6?e*4.4/2.6:e<6.4?4.4+(e-2.6)*4/3.8:e<7.2?8.4:e<9.4?8.4+(e-7.2)*5.2/2.2:e<10.2?13.6:Math.min(15.4,13.6+(e-10.2)*1.8/.8);
+      post=e>=11?e-11:-1;
+      if(e<2.6) az=AZ0; else if(e<3.6) az=AZ0+Math.PI*ez(e-2.6); else if(e<6.2) az=AZ0+Math.PI; else if(e<7.2) az=AZ0+Math.PI*(1+ez(e-6.2)); else az=AZ0;
+      el0=e<6.2?EL0+.08*ez(e/2.6):e<7.2?EL0+.08+.5*ez(e-6.2):e<9.4?EL0+.58:e<10.2?EL0+.58*(1-ez((e-9.4)/.8)):EL0;
+      foco=e>=2.9&&e<6.4?['vent',ez((e-2.9)/.9)*(1-ez((e-6)/.4))]:e>=6.6&&e<10.2?['barra',ez((e-6.6)/.8)*(1-ez((e-9.4)/.8))]:null;
+      const x=e>=2.9&&e<6.2; if(x!==xr) setXray(x);
+      if(e>=10.3&&!egg.som){ egg.som=true; som.classList.remove('on'); void som.offsetWidth; som.classList.add('on'); }
+      if(e>=15){ egg=null; live=false; cc=0; post=-1; foco=null; indHide(); az=AZ0; el0=EL0; sacF=-1; if(xr) setXray(false); play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
     }
     dirty=true; }
   function frame(now){ raf=0; const dt=Math.min(.05,((now-last)||16)/1000); last=now;
@@ -1159,18 +1172,18 @@ function heroVac(el,btn,calm){
     const w=box.clientWidth, h=box.clientHeight;
     if(dirty&&w>0&&h>0){ dirty=false;
       const o=S.offs(t), K0={i:-1,tampa:0,ent:1,vac:0,sobe:0,quente:0,cola:0,solda:false,trava:sm(0,.06,t),led:-1,num:'30'}, c=live?ciclo(cc):K0;
-      let br=0, bs=1; // giro e tamanho da embalagem na saída
-      if(live&&post>=0){ c.ent=1-sm(0,1.6,post); br=2*Math.PI*sm(.3,1.8,post); bs=1-sm(1.9,2.3,post); c.tampa=-.72*(1-sm(2.1,2.7,post)); c.trava=1-sm(2.7,2.9,post); c.solda=true; }
-      const fora=1-c.ent, ex=[62*fora,-10*fora+Math.sin(Math.PI*c.ent)*24*(live?1:0),0], bOn=live&&bs>.002;
-      const piv=ly=>[-9*bs*Math.sin(br),ly*(1-bs),9-9*bs*Math.cos(br)];
-      for(const n of N){ const q=o[n.grp], e=n.part===22?ex.map((v,i)=>v+piv(S.RY+3)[i]):[0,0,0]; n.o.visible=n.part!==22||bOn;
-        if(n.part===22){ n.o.rotation.y=br; n.o.scale.setScalar(Math.max(bs,.001)); }
+      let br=0, bs=1; // embalagem na saída: ângulo em pé (eixo x) e tamanho
+      if(live&&post>=0){ c.ent=1-sm(0,1,post); br=Math.PI/2*sm(.9,1.5,post)*(1-sm(2.5,3,post)); bs=1-sm(3.4,3.8,post); c.tampa=-.72*(1-sm(3,3.5,post)); c.trava=1-sm(3.5,3.7,post); c.solda=true; }
+      const fora=1-c.ent, ex=[62*fora,-10*fora+Math.sin(Math.PI*c.ent)*24*(live?1:0)+8*Math.sin(br),0], bOn=live&&bs>.002;
+      const piv=ly=>[0,ly-bs*(ly*Math.cos(br)-9*Math.sin(br)),9-bs*(ly*Math.sin(br)+9*Math.cos(br))];
+      for(const n of N){ const q=o[n.grp], e=n.part===22?ex.map((v,i)=>v+piv(S.RY+3)[i]):[0,0,0]; n.o.visible=n.part===22?bOn:!(n.grade&&xr);
+        if(n.part===22){ n.o.rotation.x=br; n.o.scale.setScalar(Math.max(bs,.001)); }
         n.o.position.set(n.pv[0]+q[0]+e[0],n.pv[1]+q[1]+e[1]+(n.sobe?c.sobe:0),n.pv[2]+q[2]+e[2]);
-        if(n.dobra) n.o.rotation.x=c.tampa; else if(n.ponteiro) n.o.rotation.z=(225-270*c.vac*.97)*Math.PI/180; else if(n.trava) n.o.rotation.z=-1.15*c.trava; else if(n.chave) n.o.rotation.z=live?-Math.PI/4:Math.PI/4; else if(n.spin) n.o.rotation[n.spin.ax]=live?ang*n.spin.k*2.5:0;
+        if(n.dobra) n.o.rotation.x=c.tampa; else if(n.ponteiro) n.o.rotation.z=(225-270*c.vac*.97)*Math.PI/180; else if(n.trava) n.o.rotation.z=-1.15*c.trava; else if(n.chave) n.o.rotation.z=live?-Math.PI/4:Math.PI/4; else if(n.spin) n.o.rotation[n.spin.ax]=live?ang*7:0;
         if(n.quente) n.m.material.color.setRGB(1+1.6*c.quente,1+.1*c.quente,1-.75*c.quente);
         if(n.led!=null) n.m.material.color.setScalar(c.led===n.led?1.7:.35); }
       T.forEach(q=>{ q.m.position.set(q.b.x+o[q.grp][0],q.b.y+o[q.grp][1],q.b.z+o[q.grp][2]); if(q.visor&&q.v!==c.num){ q.v=c.num; q.x.clearRect(0,0,q.c.width,80); q.x.fillStyle=q.cor; q.x.textAlign='center'; q.x.fillText(c.num,q.c.width/2,64,q.c.width); q.m.material.map.needsUpdate=true; } });
-      sac.o.visible=bOn; if(bOn){ saco(c.cola); const pv=piv(3); sac.o.rotation.y=br; sac.o.scale.setScalar(bs); sac.o.position.set(o.emb[0]+ex[0]+pv[0],S.RY+o.emb[1]+ex[1]+pv[1],o.emb[2]+pv[2]); sac.solda.visible=c.solda; }
+      sac.o.visible=bOn; if(bOn){ saco(c.cola); const pv=piv(3); sac.o.rotation.x=br; sac.o.scale.setScalar(bs); sac.o.position.set(o.emb[0]+ex[0]+pv[0],S.RY+o.emb[1]+ex[1]+pv[1],o.emb[2]+pv[2]); sac.solda.visible=c.solda; }
       { const D=S.DOB,co=Math.cos(c.tampa),si=Math.sin(c.tampa),dy=65-D[1],dz=-11-D[2],to=o.tam; for(const a of AM){ const x=a.s*S.XS,A=new THREE.Vector3(x,54.4+to[1],-24+to[2]),B=new THREE.Vector3(x,D[1]+dy*co-dz*si+to[1],D[2]+dy*si+dz*co+to[2]),u=B.clone().sub(A).normalize(); estica(a.corpo,A,A.clone().addScaledVector(u,14)); estica(a.haste,A.clone().addScaledVector(u,13),B); } }
       if(wt!==t){ wt=t; for(const q of TR){ const B=q.a.map((v,i)=>v+o[q.g][i]); q.l.geometry.dispose(); q.l.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...q.a),new THREE.Vector3(...B)]); q.l.computeLineDistances(); q.l.visible=t>0; } }
       const d=new THREE.Vector3(Math.sin(az)*Math.cos(el0),Math.sin(el0),Math.cos(az)*Math.cos(el0)); cam.position.copy(d); cam.up.set(0,1,0); cam.lookAt(0,0,0); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -1179,6 +1192,8 @@ function heroVac(el,btn,calm){
       for(const n of N) if(n.o.visible&&n.part!==22) for(let i=0;i<8;i++){ V.set(i&1?n.bb.max.x:n.bb.min.x,i&2?n.bb.max.y:n.bb.min.y,i&4?n.bb.max.z:n.bb.min.z); V.x+=o[n.grp][0]; V.y+=o[n.grp][1]; V.z+=o[n.grp][2]; add(); }
       if(live) for(const p of[[78,48,-13],[78,60,30],[-35,108,16],[35,108,16]]){ V.set(...p); add(); }
       const k=Math.max((b[0]-a[0])/(w-8),(b[1]-a[1])/(h-8)), want=[(a[0]+b[0])/2,(a[1]+b[1])/2,k];
+      if(live&&foco&&foco[1]>0){ const [alvo,f]=foco, P=alvo==='vent'?[-27,21,-33]:[0,60,14], z=alvo==='vent'?.58:.66; V.set(...P).applyMatrix4(cam.matrixWorldInverse); want[0]+=(V.x-want[0])*f; want[1]+=(V.y-want[1])*f; want[2]*=1-(1-z)*f; }
+      if(som.classList.contains('on')){ V.set(0,S.DOB[1]+.5,34.5).project(cam); som.style.left=((V.x+1)/2*w).toFixed(1)+'px'; som.style.top=((1-V.y)/2*h).toFixed(1)+'px'; }
       fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want; if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.01)) dirty=true;
       const K=fit[2]; cam.left=fit[0]-w/2*K; cam.right=fit[0]+w/2*K; cam.bottom=fit[1]-h/2*K; cam.top=fit[1]+h/2*K; cam.updateProjectionMatrix(); R.render(sc,cam);
       drawLabels(w,h);
