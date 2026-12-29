@@ -1152,7 +1152,7 @@ function heroVac(el,btn,calm){
       if(e>=SP&&!showLbl&&e<SP+3.2){ az=AZ0; el0=EL0; showLbl=true; lbl.classList.add('on'); }
       if(e>=SP+3.2&&showLbl){ showLbl=false; lbl.classList.remove('on'); goal=0; }
       if(e>=SP+3.2&&t===0){ egg=null; play.hidden=false; play.classList.add('on'); indHide(); }
-    } else if(egg.k==='play'){ // 15 s: entra a embalagem e a tampa fecha; gira para a traseira em raio-X com zoom na ventoinha (vácuo);
+    } else if(egg.k==='play'){ // 15 s: entra a embalagem e a tampa fecha; gira para a traseira em raio-X mostrando tudo trabalhando (vácuo);
       // volta pela frente com a câmera alta mostrando a selagem e o saco enrugando; câmera volta, a tampa abre com o "pfff";
       // a embalagem sai, fica em pé mostrando o vácuo, deita, a tampa fecha, ela some e tudo volta à posição original
       live=true; ang+=egg.dt;
@@ -1160,7 +1160,7 @@ function heroVac(el,btn,calm){
       post=e>=11?e-11:-1;
       if(e<2.6) az=AZ0; else if(e<3.6) az=AZ0+Math.PI*ez(e-2.6); else if(e<6.2) az=AZ0+Math.PI; else if(e<7.2) az=AZ0+Math.PI*(1+ez(e-6.2)); else az=AZ0;
       el0=e<6.2?EL0+.08*ez(e/2.6):e<7.2?EL0+.08+.5*ez(e-6.2):e<9.4?EL0+.58:e<10.2?EL0+.58*(1-ez((e-9.4)/.8)):EL0;
-      foco=e>=2.9&&e<6.4?['vent',ez((e-2.9)/.9)*(1-ez((e-6)/.4))]:e>=6.6&&e<10.2?['barra',ez((e-6.6)/.8)*(1-ez((e-9.4)/.8))]:null;
+      foco=e>=6.6&&e<10.2?['barra',ez((e-6.6)/.8)*(1-ez((e-9.4)/.8))]:null;
       const x=e>=2.9&&e<6.2; if(x!==xr) setXray(x);
       if(e>=10.3&&!egg.som){ egg.som=true; som.classList.remove('on'); void som.offsetWidth; som.classList.add('on'); }
       if(e>=15){ egg=null; live=false; cc=0; post=-1; foco=null; indHide(); az=AZ0; el0=EL0; sacF=-1; if(xr) setXray(false); play.classList.remove('on','rodando'); setTimeout(()=>{ play.hidden=true; },400); }
@@ -1178,7 +1178,8 @@ function heroVac(el,btn,calm){
       const piv=ly=>[0,ly-bs*(ly*Math.cos(br)-9*Math.sin(br)),9-bs*(ly*Math.sin(br)+9*Math.cos(br))];
       for(const n of N){ const q=o[n.grp], e=n.part===22?ex.map((v,i)=>v+piv(S.RY+3)[i]):[0,0,0]; n.o.visible=n.part===22?bOn:!(n.grade&&xr);
         if(n.part===22){ n.o.rotation.x=br; n.o.scale.setScalar(Math.max(bs,.001)); }
-        n.o.position.set(n.pv[0]+q[0]+e[0],n.pv[1]+q[1]+e[1]+(n.sobe?c.sobe:0),n.pv[2]+q[2]+e[2]);
+        const vib=live&&(n.part===3||n.part===4)?.12*c.vac*Math.sin(ang*70+n.part):0;
+        n.o.position.set(n.pv[0]+q[0]+e[0],n.pv[1]+q[1]+e[1]+(n.sobe?c.sobe:0)+vib,n.pv[2]+q[2]+e[2]);
         if(n.dobra) n.o.rotation.x=c.tampa; else if(n.ponteiro) n.o.rotation.z=(225-270*c.vac*.97)*Math.PI/180; else if(n.trava) n.o.rotation.z=-1.15*c.trava; else if(n.chave) n.o.rotation.z=live?-Math.PI/4:Math.PI/4; else if(n.spin) n.o.rotation[n.spin.ax]=live?ang*7:0;
         if(n.quente) n.m.material.color.setRGB(1+1.6*c.quente,1+.1*c.quente,1-.75*c.quente);
         if(n.led!=null) n.m.material.color.setScalar(c.led===n.led?1.7:.35); }
@@ -1192,7 +1193,7 @@ function heroVac(el,btn,calm){
       for(const n of N) if(n.o.visible&&n.part!==22) for(let i=0;i<8;i++){ V.set(i&1?n.bb.max.x:n.bb.min.x,i&2?n.bb.max.y:n.bb.min.y,i&4?n.bb.max.z:n.bb.min.z); V.x+=o[n.grp][0]; V.y+=o[n.grp][1]; V.z+=o[n.grp][2]; add(); }
       if(live) for(const p of[[78,48,-13],[78,60,30],[-35,108,16],[35,108,16]]){ V.set(...p); add(); }
       const k=Math.max((b[0]-a[0])/(w-8),(b[1]-a[1])/(h-8)), want=[(a[0]+b[0])/2,(a[1]+b[1])/2,k];
-      if(live&&foco&&foco[1]>0){ const [alvo,f]=foco, P=alvo==='vent'?[-27,21,-33]:[0,60,14], z=alvo==='vent'?.58:.66; V.set(...P).applyMatrix4(cam.matrixWorldInverse); want[0]+=(V.x-want[0])*f; want[1]+=(V.y-want[1])*f; want[2]*=1-(1-z)*f; }
+      if(live&&foco&&foco[1]>0){ const [alvo,f]=foco, P=[0,60,14], z=.82; V.set(...P).applyMatrix4(cam.matrixWorldInverse); want[0]+=(V.x-want[0])*f; want[1]+=(V.y-want[1])*f; want[2]*=1-(1-z)*f; }
       if(som.classList.contains('on')){ V.set(0,S.DOB[1]+.5,34.5).project(cam); som.style.left=((V.x+1)/2*w).toFixed(1)+'px'; som.style.top=((1-V.y)/2*h).toFixed(1)+'px'; }
       fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want; if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.01)) dirty=true;
       const K=fit[2]; cam.left=fit[0]-w/2*K; cam.right=fit[0]+w/2*K; cam.bottom=fit[1]-h/2*K; cam.top=fit[1]+h/2*K; cam.updateProjectionMatrix(); R.render(sc,cam);
