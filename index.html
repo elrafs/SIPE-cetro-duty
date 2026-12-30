@@ -391,6 +391,40 @@ body:not(.mode-refurb) #consBtn{display:none!important}
 /* ===== v01.11: seladora 3D na Home ===== */
 .seladora-iso.tri .sel3d{position:relative}
 .seladora-iso.tri{position:relative}
+/* v01.19: página da vista explodida 3D */
+.v3open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;background:#1f0b40;color:#fff;border:1px solid #380570;font-weight:700;padding:10px}
+.v3open:hover{background:#2c1158}.v3open .v3ico{width:22px;height:22px;color:#7fd3bd}.v3open.v3in{margin:0 0 10px}
+.v3tag{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 8px 1px 5px;border-radius:999px;background:#1f0b40;color:#7fd3bd;font-size:11px;font-weight:700;cursor:pointer;vertical-align:middle;white-space:nowrap}
+.v3tag .v3ico{width:14px;height:14px}
+body.v3-on{overflow:hidden}
+.v3d{position:fixed;inset:0;z-index:9000;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56vh auto;background:#120526;color:#f2eefa;overflow:auto;-webkit-overflow-scrolling:touch}
+.v3-stage{position:relative;min-height:320px;touch-action:pan-y;cursor:grab;overflow:hidden;background:linear-gradient(rgba(98,173,154,.10) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(98,173,154,.10) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(circle at 50% 40%,#2a0f55,#120526 75%)}
+.v3-stage canvas{display:block;position:absolute;inset:0}
+.v3-pin{position:absolute;left:0;top:0;width:24px;height:24px;min-height:0;padding:0;font-size:12px;font-weight:700;border-radius:50%;background:rgba(18,5,38,.88);border:1px solid #62ad9a;color:#7fd3bd}
+.v3-pin::after{content:"";position:absolute;inset:-6px}.v3-pin.on{background:#62ad9a;color:#0d2a23;z-index:2}
+.v3-name{position:absolute;left:14px;right:14px;bottom:10px;margin:0;font-weight:700;pointer-events:none;text-shadow:0 0 6px #000,0 0 6px #000;color:#fff}
+.v3-side{padding:12px 16px 28px;display:grid;gap:12px;align-content:start}
+.v3-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v3-back{background:transparent;color:#d9cdee;border:1px solid #4b2a7e}.v3-back:hover{background:#1f0b40}
+.v3-mq{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,Consolas,monospace;color:#7fd3bd;font-weight:700}
+.v3ico{width:18px;height:18px;flex:none}
+.v3d h1{font-size:clamp(20px,4vw,27px);line-height:1.15;margin:0;color:#fff}
+.v3-btn{display:flex;flex-wrap:wrap;gap:8px}.v3-btn button{flex:1 0 auto;min-height:42px;background:#1f0b40;color:#f2eefa;border:1px solid #4b2a7e;font-weight:600}
+.v3-btn button[aria-pressed=true],.v3-btn .main{background:#62ad9a;color:#0d2a23;border-color:#62ad9a}
+.v3-passo{margin:0;min-height:2.9em;font-weight:600;color:#e9e2f7}
+.v3d input[type=range]{width:100%;height:36px;accent-color:#62ad9a;border:0;padding:0;background:transparent}
+.v3-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;padding:0;margin:0;list-style:none}
+.v3-lista button{width:100%;height:100%;text-align:left;display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 10px;background:#1a0836;color:#f2eefa;border:1px solid #3a1c66}
+.v3-lista b{color:#7fd3bd;width:1.5em;flex:none}.v3-lista .nm{display:flex;flex-direction:column;gap:2px}
+.v3-lista .pcs{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#a99bc7}.v3-lista .pcs.sem{font-family:inherit;font-style:italic;opacity:.6}
+.v3-lista [aria-pressed=true]{background:#62ad9a;color:#0d2a23;border-color:#62ad9a}.v3-lista [aria-pressed=true] b,.v3-lista [aria-pressed=true] .pcs{color:#0d2a23}
+.v3-det{grid-column:1/-1;background:#1a0836;border:1px solid #62ad9a;border-radius:8px;padding:10px 12px;max-height:300px;overflow:auto}
+.v3-dh{font-weight:700;margin-bottom:6px}.v3-dh b{color:#7fd3bd;margin-right:4px}
+.v3-pc{display:flex;gap:8px;font-size:12.5px;padding:5px 0;border-top:1px solid #2c1352}
+.v3-pc a{font-family:ui-monospace,Consolas,monospace;color:#7fd3bd;font-weight:700;flex:none}.v3-pc span{color:#d9cdee}.v3-pc.vazio{color:#a99bc7;font-style:italic}
+.v3-nota{color:#a99bc7;font-size:12px}
+@media(min-width:900px){.v3d{grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:1fr;overflow:hidden}.v3-stage{height:100vh}.v3-side{height:100vh;overflow:auto;padding:18px 20px}}
+@media(max-width:600px){.v3-pin{width:20px;height:20px;font-size:10px}}
 .sel3d-som{position:absolute;width:150px;height:75px;transform:translate(-50%,-50%);pointer-events:none;z-index:3;opacity:0}
 .sel3d-som.on{opacity:1}
 .seladora-iso .sel3d-som path{fill:none;stroke:#d9f2ff;stroke-width:2.6;stroke-linecap:round;opacity:0}
@@ -466,7 +500,7 @@ body:not(.mode-refurb) #consBtn{display:none!important}
   <div id="home" class="home-only">
   <section class="hm2" aria-labelledby="hm2t">
     <div class="hm2-hero">
-      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.18 (Beta)</span></span></h2>
+      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.19 (Beta)</span></span></h2>
         <p>Consulte peças e equipamentos, exploda cada máquina em suas peças e monte etiquetas Refurbished.</p>
         <div class="hm2-act">
           <button class="hm2-b pri ico i-find" id="hgoCons" type="button">Consultar peças</button>
@@ -484,7 +518,8 @@ body:not(.mode-refurb) #consBtn{display:none!important}
       <div id="dash" class="card"></div>
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
-        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.18 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.19 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+          <li><b>Vista explodida 3D com os PCs (v01.19):</b> a MQ000185 (Seladora a Vácuo CCVS 600) e a MQ000480 (Seladora Contínua CASM 1000) ganharam uma página 3D. Procure pelo selo com o cubo na busca, ou use o botão "Vista explodida 3D com os PCs" no cartão e dentro da explosão. Lá dá para desmontar peça por peça, girar, ver em raio-X, rodar a máquina e tocar em cada peça numerada para ver os PCs da base ligados a ela. Voltar (ou Esc) retorna à consulta.</li>
           <li><b>Animação da seladora a vácuo (v01.18):</b> ajustes finos no movimento da câmera e no raio-X da seladora a vácuo da Home.</li>
           <li><b>Seladora a vácuo em 3D na Home (v01.17):</b> a Home agora alterna entre a seladora contínua e a seladora a vácuo CCVS 600 3SB T (MQ001013), trocando a cada vez que você volta para a Home; os pontinhos no canto trocam na hora. Ela também desmonta peça por peça, gira ao arrastar e tem o seu segredo… 😉</li>
           <li><b>Pesquisa na internet (v01.16):</b> máquinas que ainda não têm peças oficiais mostram as peças semelhantes que o motor de buscas encontrou (com o que adaptar) e as referências da internet (site Cetro, fabricantes, manuais). Serras de fita SFO saíram da conta das porcentagens (comercialização encerrada), mas continuam na busca. As peças do modelo e da família encontradas na pesquisa foram aprovadas e ligadas: 67,35% do modelo e 91,23% somando família.</li>
@@ -1252,6 +1287,198 @@ function selHero3D(el){
   return true;
 }
 window.selHero3D=selHero3D;
+/* ===== v01.19: Vista explodida 3D (página própria) para MQ000185 e MQ000480 =====
+   Modelos 3D feitos por Lucas R. S. L. Surita (@el.rafs) com o Claude, em chats próprios, e trazidos para o SIPE.
+   Cada peça numerada do modelo mostra os PCs da base ligados a ela (ligação feita peça a peça a partir da explosão da MQ). */
+const V3D_ICON='<svg class="v3ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l8.1 4.7v9.4L12 21.4l-8.1-4.7V7.3z"/><path d="M12 7.2l4.2 2.4v4.8L12 16.8l-4.2-2.4V9.6z"/><path d="M7.8 9.6L12 12l4.2-2.4M12 12v4.8"/><path d="M12 2.6v4.6M20.1 7.3l-3.9 2.3M3.9 16.7l3.9-2.3" stroke-width=".9"/><circle cx="12" cy="2.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="20.1" cy="7.3" r="1.25" fill="currentColor" stroke="none"/><circle cx="3.9" cy="16.7" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>';
+// número da peça no modelo -> PCs da base
+const V3D={
+  MQ000185:{tipo:'vac', titulo:'Seladora a vácuo CCVS 600', nota:'Modelo ilustrativo da linha CCVS 600 (desenhado a partir da CCVS 600 3SB T). Medidas externas e das barras do catálogo da Cetro; o restante é aproximado.',
+    pcs:{3:['PC000933','PC000935','PC002457','PC004456','PC004464','PC003194'],4:['PC000933','PC000935','PC002457','PC004456','PC004464','PC003194'],
+      8:['PC007484'],9:['PC004436','PC004437','PC004438','PC004429'],11:['PC001118'],13:['UC002804'],14:['PC004406','PC003122','PC003438','PC003437'],
+      15:['PC003506','PC002228','PC001254'],17:['PC003411','PC003410','PC003412','PC000706','PC001902','PC003569','PC000918'],
+      18:['PC006914','PC005537','PC000634','PC000635','PC007208','PC003805','PC003806','PC003807','PC003711','PC003712','PC004259','PC004260','PC007209','PC002800','PC003092'],
+      19:['PC003311','PC002218','PC003302','PC003295'],20:['PC000319'],21:['PC004204','PC004164','PC002221','PC002231','PC003564','PC001392','PC003018'],
+      26:['PC003342','PC003331'],28:['PC004373']}},
+  MQ000480:{tipo:'cont', titulo:'Seladora automática contínua CASM 1000', nota:'Modelo ilustrativo, com medidas aproximadas a partir de fotos.',
+    pcs:{1:['PC003211','PC003262','PC003257','PC000986','PC000997','PC000998','PC000999','PC001000','PC000996','PC000995','PC003584','PC103453','PC002842','PC103471','PC001691','PC003489','PC004302'],
+      2:['PC001345','PC007147','PC007148','PC007149','PC103367','PC103649','PC103366','PC103648'],
+      3:['PC002959','PC007044','PC001351','PC004108','PC003038'],
+      4:['PC003540','PC002750','PC002755','PC000809','PC000810','PC004367','PC003039','PC005125'],
+      5:['PC001440'],
+      6:['PC000818','PC000813','PC003757','PC003774','PC003756','PC003758','PC003755','PC007048','PC003040','PC007046','PC003566','PC001369','PC004292','PC006605','PC004293'],
+      7:['PC002833'],8:['PC000837','PC000835'],
+      9:['PC003543','PC002353','PC002359','PC001442','PC002252','PC002251','PC007092'],
+      10:['PC001747'],11:['PC003876','PC003874','PC003875','PC004065'],
+      12:['PC003580','PC002806','PC004031','PC004077','PC003754','PC003775','PC002256','PC002259','PC004298','PC004299','PC008522','PC008523','PC000812','PC003696','PC003753','PC000832','PC003538','PC002261','PC004069','PC002358','PC001352','PC007047','PC001766','PC007045','PC001833','PC002337','PC002346','PC002349','PC002362','PC003571','PC002503','PC002504','PC000675','PC003462','PC004149','PC004007','PC004078','PC004038','PC001296','PC004092','PC001468'],
+      13:['PC003869','PC002255'],14:['PC003553','PC002262','PC002305','PC002250'],
+      15:['PC002410','PC002881','PC007049','PC001829','PC002279','PC002287','PC002474','PC002919','PC002918','PC003926','PC003927','PC003928','PC003931','PC003932','PC003936','PC001322','PC006832','PC004123','PC103385'],
+      17:['PC002743'],18:['PC003233','PC002970','PC002971','PC000297','PC004046','PC002961','PC002960','PC002815'],
+      19:['PC003150','PC003151','PC003620','PC003621','PC000091','PC002363','PC001297','PC004183','PC002499','PC000668','PC103524'],
+      20:['PC000235','PC001183','PC103480','PC001119'],21:['PC001518','PC003011','PC003012','PC003015'],23:['PC006390'],
+      24:['PC001651','PC001652','PC002354','PC002360','PC002355','PC004954','PC002361','PC002372','PC002373','PC002374','PC001011','PC004074','PC002913'],
+      25:['PC002238','PC002242','PC002240','PC007050','PC002241','PC001228','PC001229','PC002284','PC103369','PC103368','PC103384','PC001390'],
+      28:['PC001722']}}
+};
+const v3dKey=c=>{ const k=String(c||'').toUpperCase().trim().replace(/-R[A-D]$/,''); return V3D[k]?k:''; };
+let V3D_OPEN=null;
+function v3dOpen(code){
+  const key=v3dKey(code); if(!key||V3D_OPEN||typeof THREE==='undefined') return;
+  const cfg=V3D[key], VAC=cfg.tipo==='vac', M=VAC?SELV:SEL3D; if(!M) return;
+  let R; try{ R=new THREE.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ toast('Este navegador não abriu o 3D'); return; }
+  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root=document.createElement('div'); root.className='v3d'; root.setAttribute('role','dialog'); root.setAttribute('aria-label','Vista explodida 3D da '+cfg.titulo);
+  const BT=VAC?['Ciclo de vácuo','Interior','Câmara']:['Ligar','Mecanismo','Por trás'];
+  root.innerHTML='<div class="v3-stage" data-id="stage" role="img" aria-label="Modelo 3D da '+esc(cfg.titulo)+'"><p class="v3-name" data-id="name">Arraste para girar</p></div>'+
+    '<div class="v3-side"><div class="v3-top"><button class="v3-back" data-id="back">← Voltar à consulta</button><span class="v3-mq">'+V3D_ICON+key+'</span></div>'+
+    '<h1>'+esc(cfg.titulo)+'</h1>'+
+    '<div class="v3-btn"><button class="main" data-id="go">Montar</button><button data-id="on" aria-pressed="false">'+BT[0]+'</button><button data-id="mc" aria-pressed="false">'+BT[1]+'</button><button data-id="tr" aria-pressed="false">'+BT[2]+'</button><button data-id="rx" aria-pressed="false">Raio-X</button><button data-id="zo" aria-label="Diminuir">−</button><button data-id="zi" aria-label="Aumentar">+</button></div>'+
+    '<div><p class="v3-passo" data-id="passo"></p><input type="range" data-id="t" min="0" max="1000" value="1000" aria-label="Desmontagem"></div>'+
+    '<ul class="v3-lista" data-id="lista"></ul><small class="v3-nota">'+esc(cfg.nota)+' Os PCs de cada peça vêm da explosão desta MQ — conferir antes de pedir.</small></div>';
+  document.body.appendChild(root); document.body.classList.add('v3-on');
+  const $=i=>root.querySelector('[data-id="'+i+'"]'), st=$('stage');
+  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); st.prepend(R.domElement);
+  let vivo=true, raf=0;
+  const PCS=cfg.pcs, descOf=c=>(BYCODE[c]&&BYCODE[c].d)||'';
+  // ---- lista de peças com os PCs ----
+  const pins={};
+  for(const i in M.parts){ const n=M.parts[i][0], b=document.createElement('button'); b.className='v3-pin'; b.hidden=true; b.textContent=i; b.setAttribute('aria-label',n); b.onclick=()=>pick(+i); st.append(b); pins[i]=b;
+    const l=document.createElement('li'), k=document.createElement('button'), B=document.createElement('b'), s=document.createElement('span'); B.textContent=i; s.className='nm'; s.textContent=n;
+    const pc=PCS[i]||[]; const sm=document.createElement('small'); sm.className='pcs'+(pc.length?'':' sem'); sm.textContent=pc.length?pc.slice(0,3).join(' · ')+(pc.length>3?' +'+(pc.length-3):''):'sem PC ligado'; s.append(sm);
+    k.append(B,s); k.dataset.id='p'+i; k.onclick=()=>pick(+i,true); l.append(k); $('lista').append(l); }
+  const det=document.createElement('li'); det.className='v3-det'; det.hidden=true; // detalhe abre logo abaixo da peça escolhida
+  function detalhe(daLista){ const d=det; if(!sel){ d.hidden=true; d.innerHTML=''; return; } const pc=PCS[sel]||[];
+    d.hidden=false; d.innerHTML='<div class="v3-dh"><b>'+sel+'</b> '+esc(M.parts[sel][0])+'</div>'+(pc.length?pc.map(c=>'<div class="v3-pc"><a href="'+siteUrl(c)+'" target="_blank" rel="noopener" title="Ver '+c+' no site da Cetro">'+c+'</a><span>'+esc(descOf(c))+'</span></div>').join(''):'<div class="v3-pc vazio">Nenhum PC desta peça na base ligado à '+key+'. Se souber o código, vincule pela explosão da MQ.</div>');
+    $('p'+sel).parentNode.after(d); if(!daLista) d.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}); }
+  let sel=0;
+  function pick(i,daLista){ sel=sel==i?0:i; for(const k in pins){ pins[k].classList.toggle('on',k==sel); $('p'+k).setAttribute('aria-pressed',k==sel); }
+    $('name').textContent=sel?sel+'. '+M.parts[sel][0]+((PCS[sel]||[]).length?' · '+PCS[sel].length+' PC'+(PCS[sel].length>1?'s':''):''):'Arraste para girar'; detalhe(daLista); paint(); }
+  // ---- cena (igual aos modelos originais) ----
+  const sc=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,-900,900);
+  const mesh=polys=>{const p=[],c=[],l=[];for(const f of polys){if(!f.soLinha){const k=M.shade(f.c,M.normal(f.v));for(let i=1;i<f.v.length-1;i++)for(const v of[f.v[0],f.v[i],f.v[i+1]]){p.push(...v);c.push(...k)}}f.v.forEach((v,i)=>{if(f.e[i])l.push(...v,...f.v[(i+1)%f.v.length])})}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(l,3));return[g,e]};
+  const mat=()=>new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const N=M.nodes.map(n=>{const pv=n.spin?n.spin.c:[0,0,0],[g,e]=mesh(n.polys),o=new THREE.Group(),m=new THREE.Mesh(g,mat()),l=new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x0a1016}));for(const q of[m,l]){q.position.set(-pv[0],-pv[1],-pv[2]);o.add(q)}sc.add(o);g.computeBoundingBox();return{...n,o,m,l,pv,bb:g.boundingBox}});
+  const T=M.texts.map(t=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='bold 64px Arial';const w=x.measureText(t.s).width+8;c.width=w;c.height=80;x.font='bold 64px Arial';x.fillStyle=t.c;x.fillText(t.s,4,64);
+    const h=t.h*1.3,W=h*w/80,m=new THREE.Mesh(new THREE.PlaneGeometry(W,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.material.map.minFilter=THREE.LinearFilter;
+    const u=new THREE.Vector3(...t.u),v=new THREE.Vector3(...t.w);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,v,u.clone().cross(v)));const b=new THREE.Vector3(...t.o).addScaledVector(v,h*.3);sc.add(m);return{m,b,grp:t.grp,part:t.part,visor:t.visor,c,x,cor:t.c}});
+  const TR=M.traces.map(([g,a])=>{const l=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x62ad9a,dashSize:2,gapSize:1.4,transparent:true,opacity:.85}));sc.add(l);return{l,g,a}});
+  const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+  let t=1,goal=1,run=false,xr=false,mv=0,az=.62,el=VAC?.42:.5,zoom=1,fit=null,ang=0,last=0,dirty=true,wt=-1;
+  const V=new THREE.Vector3();
+  let paint,txt,quadro;
+  if(VAC){
+    const cilindro=(r,cor)=>{const g=new THREE.CylinderGeometry(r,r,1,16),n=g.attributes.normal,c=[],h=new THREE.Color(cor);for(let i=0;i<n.count;i++){const k=.62+.42*Math.max(0,n.getX(i)*.4+Math.abs(n.getZ(i))*.6);c.push(h.r*k,h.g*k,h.b*k)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const m=new THREE.Mesh(g,mat());sc.add(m);return m};
+    const AM=[-1,1].map(s=>({s,corpo:cilindro(.95,'#20262d'),haste:cilindro(.45,'#e6ebf0')}));
+    const estica=(m,a,b)=>{m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(1,a.distanceTo(b),1);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())};
+    const NU=36,NV=52,ZB0=-13,ZB1=31,sac=(()=>{const g=new THREE.BufferGeometry(),n=(NU+1)*(NV+1);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));const ix=[];for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;ix.push(a,b,a+1,b,b+1,a+1)}g.setIndex(ix);
+      const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.42,depthWrite:false}));m.renderOrder=6;const o=new THREE.Group();o.add(m);
+      const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array((NU*2+NV*2)*2*3),3));const l=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xd9f2ff,transparent:true,opacity:.9}));l.renderOrder=7;o.add(l);
+      const sg=new THREE.PlaneGeometry(24.6,.9);sg.rotateX(-Math.PI/2);const solda=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,side:THREE.DoubleSide}));solda.position.set(0,M.YB+3.75-M.RY,28.6);solda.renderOrder=8;o.add(solda);sc.add(o);return{o,m,l,solda,g,lg}})();
+    let sacF=-1;
+    const saco=f=>{if(Math.abs(f-sacF)<.002)return;sacF=f;const P=sac.g.attributes.position.array,C=sac.g.attributes.color.array,id=(i,j)=>i*(NV+1)+j,sobe=M.YB+3.6-M.RY;
+      for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const u=i/NU*2-1,z=ZB0+(ZB1-ZB0)*j/NV,x=u*13*(1-.05*f*Math.sin(Math.PI*Math.min(1,j/NV*1.3))),base=sobe*sm(15,26.6,z);
+        const lado=1-Math.abs(u)**4,ponta=sm(ZB0,ZB0+5,z)*(1-sm(14,26,z)),cheio=(6.6*Math.sqrt(Math.max(0,lado))*Math.sqrt(ponta));
+        const Rr=Math.pow(Math.pow(Math.abs(x)/10.4,2.7)+Math.pow(Math.abs(z)/7.1,2.7),1/2.7),b2=3.55*(1-sm(.97,1.3,Rr)),rug=.22*Math.max(0,Math.sin(Math.atan2(z,x)*13))*sm(1.02,1.2,Rr)*(1-sm(1.4,2,Rr));
+        const colado=b2+rug,hh=cheio+(colado-cheio)*f,k=id(i,j)*3;P[k]=x;P[k+1]=base+.12+Math.max(.06,hh);P[k+2]=z}
+      for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const a=id(Math.min(NU,i+1),j)*3,b=id(Math.max(0,i-1),j)*3,c=id(i,Math.min(NV,j+1))*3,d=id(i,Math.max(0,j-1))*3,nx=-(P[a+1]-P[b+1])/(P[a]-P[b]),nz=-(P[c+1]-P[d+1])/(P[c+2]-P[d+2]),q=1/Math.hypot(nx,1,nz),k=id(i,j)*3,li=.5+.55*Math.max(0,(nx*.42+.78+nz*.56)*q),br=Math.pow(Math.max(0,(nx*.3+.8+nz*.5)*q),30)*.35;C[k]=Math.min(1,.78*li+br);C[k+1]=Math.min(1,.92*li+br);C[k+2]=Math.min(1,1*li+br)}
+      sac.g.attributes.position.needsUpdate=sac.g.attributes.color.needsUpdate=true;sac.g.computeBoundingSphere();
+      const L=sac.lg.attributes.position.array;let n=0;const e=(a,b)=>{for(const q of[a,b])for(let d=0;d<3;d++)L[n++]=P[q*3+d]};for(let i=0;i<NU;i++){e(id(i,0),id(i+1,0));e(id(i,NV),id(i+1,NV))}for(let j=0;j<NV;j++){e(id(0,j),id(0,j+1));e(id(NU,j),id(NU,j+1))}sac.lg.attributes.position.needsUpdate=true;sac.lg.computeBoundingSphere()};
+    const CIC=[[1.2,'Embalagem fora da máquina'],[3.2,'Colocando a embalagem, com a boca sobre a barra'],[4.4,'Fechando a tampa'],[8.4,'Vácuo: o ar sai da câmara e de dentro do saco'],[10.6,'Selagem: os pistões sobem as barras quentes contra o silicone'],[12,'Resfriando a solda'],[14,'O ar volta para a câmara e aperta o saco na carne'],[15.4,'A tampa abre sozinha pelos amortecedores'],[18.5,'Pronto: embalado a vácuo']];
+    const ciclo=c=>{const f=(a,b)=>sm(a,b,c),i=CIC.findIndex(q=>c<q[0]);return{i,tampa:-.72*(1-f(3.2,4.4)+f(14,15.4)),ent:f(1.2,3.2),vac:f(4.6,8.2)*(1-f(12,14)),sobe:1.95*f(8.4,8.9)*(1-f(11.6,12)),quente:f(8.9,9.2)*(1-f(10.5,11.4)),cola:-.06*f(4.6,8)*(1-f(12,12.2))+f(12.2,13.8),solda:c>9.6,trava:1-f(4.4,4.7)+f(13.6,14),led:i==3?0:i==4?1:i==5?2:i==6?3:-1,num:i==3?Math.ceil(30*(8.4-c)/4):i==4?Math.max(0,(10.6-c)).toFixed(1):i==5?Math.max(0,12-c).toFixed(1):'30'}};
+    const LV=[null,M.intParts,M.camParts], mostra=p=>!mv||LV[mv].includes(p);
+    const corM=(m,p)=>m.material.color.setScalar(sel&&p!=sel?.3:1);
+    paint=()=>{for(const n of N){const x=xr&&['car','ttr','cam','gua','pan'].includes(n.grp)&&n.part!=sel&&!n.vidro&&n.part!=27,v=n.vidro||x;n.o.visible=mostra(n.part)&&!(n.grade&&xr);corM(n.m,n.part);n.m.material.transparent=!!v;n.m.material.opacity=n.vidro?(n.part==sel?.5:.24):x?.13:1;n.m.material.depthWrite=!v;n.m.renderOrder=v?5:0;n.l.material.color.set(n.vidro?0xaadfff:x?0x62ad9a:0x0a1016)}
+      for(const a of AM)for(const m of[a.corpo,a.haste]){m.visible=mostra(20);corM(m,20)}sac.o.visible=mostra(22);sac.m.material.opacity=sel&&sel!=22?.15:.34;T.forEach(q=>{q.m.visible=mostra(q.part);q.m.material.color.setScalar(sel&&sel!=q.part?.4:1)});dirty=true;kick()};
+    let fase=-1;
+    txt=()=>{$('go').textContent=goal>.5?'Montar':'Explodir';const s_=M.steps.find(q=>t<q.b-1e-6);$('passo').textContent=run&&t<=0&&fase>=0?'Ciclo '+(fase+1)+' de '+CIC.length+': '+CIC[fase][1]:t<=0?['Montada: tudo no encaixe','Interior, sem a carcaça','Câmara, barras e tampa'][mv]:t>=1?'Totalmente desmontada':'Passo '+(M.nomes.indexOf(s_.a)+1)+' de '+M.nomes.length+': '+s_.n;$('on').setAttribute('aria-pressed',run);$('rx').setAttribute('aria-pressed',xr);$('mc').setAttribute('aria-pressed',mv==1);$('tr').setAttribute('aria-pressed',mv==2)};
+    const vista=v=>{mv=mv==v?0:v;if(mv){goal=t=0;$('t').value=0}[az,el]=[[.62,.42],[2.6,.38],[.42,.88]][mv];zoom=1;fit=null;if(sel&&!mostra(sel))pick(sel);paint();txt()};
+    $('mc').onclick=()=>vista(1);$('tr').onclick=()=>vista(2);
+    $('on').onclick=()=>{run=!run;ang=0;if(run){goal=0;if(calm)t=0;if(mv==1)vista(1)}dirty=true;txt();kick()};
+    let tamA=0;
+    const anc=i=>{const p=M.anchor(i,t);if(tamA&&(i==19||i==21||i==20)){if(i==20)return[p[0],62,-23];const D=M.DOB,y=p[1]-D[1],z=p[2]-D[2],c=Math.cos(tamA),s=Math.sin(tamA);return[p[0],D[1]+y*c-z*s,D[2]+y*s+z*c]}return p};
+    const ve={},RC=new THREE.Raycaster();let vT=0,vK='';
+    const vis=(now,d)=>{const k=[t.toFixed(3),az.toFixed(2),el.toFixed(2),mv,xr,tamA].join();if(k==vK)return;if(now-vT<140){dirty=true;return}vT=now;vK=k;sc.updateMatrixWorld();const alvo=N.filter(n=>n.o.visible&&!n.vidro&&!n.m.material.transparent).map(n=>n.m);for(const i in M.parts){const p=new THREE.Vector3(...anc(i));RC.set(p.addScaledVector(d,.9),d);ve[i]=!RC.intersectObjects(alvo).length}};
+    quadro=(now,dt,w,h)=>{
+      const live=run&&t==0;if(live&&!calm){ang+=dt;dirty=true}if(!dirty)return;dirty=false;
+      const o=M.offs(t),K0={i:-1,tampa:mv==2&&t==0?-.72:0,ent:1,vac:0,sobe:0,quente:0,cola:0,solda:false,trava:sm(0,.06,t),led:-1,num:'30'},c=live&&!calm?ciclo(ang%CIC[CIC.length-1][0]):live?ciclo(18):K0;
+      tamA=c.tampa;if(c.i!=fase){fase=c.i;txt()}
+      const fora=1-c.ent,ex=[62*fora,-10*fora+Math.sin(Math.PI*c.ent)*24*(live?1:0),0];
+      for(const n of N){const q=o[n.grp],e=n.part==22?ex:[0,0,0];n.o.position.set(n.pv[0]+q[0]+e[0],n.pv[1]+q[1]+e[1]+(n.sobe?c.sobe:0),n.pv[2]+q[2]+e[2]);
+        if(n.dobra)n.o.rotation.x=c.tampa;else if(n.ponteiro)n.o.rotation.z=(225-270*c.vac*.97)*Math.PI/180;else if(n.trava)n.o.rotation.z=-1.15*c.trava;else if(n.chave)n.o.rotation.z=live?-Math.PI/4:Math.PI/4;else if(n.spin)n.o.rotation[n.spin.ax]=ang*n.spin.k*2.5;
+        if(n.quente){const k=sel&&sel!=18?.3:1;n.m.material.color.setRGB(k*(1+1.6*c.quente),k*(1+.1*c.quente),k*(1-.75*c.quente))}
+        if(n.led!=null){const k=sel&&sel!=14?.3:1;n.m.material.color.setScalar(k*(c.led==n.led?1.7:.35))}}
+      T.forEach(q=>{q.m.position.set(q.b.x+o[q.grp][0],q.b.y+o[q.grp][1],q.b.z+o[q.grp][2]);if(q.visor&&q.v!=c.num){q.v=c.num;q.x.clearRect(0,0,q.c.width,80);q.x.fillStyle=q.cor;q.x.textAlign='center';q.x.fillText(c.num,q.c.width/2,64,q.c.width);q.m.material.map.needsUpdate=true}});
+      saco(c.cola);sac.o.position.set(o.emb[0]+ex[0],M.RY+o.emb[1]+ex[1],o.emb[2]);sac.solda.visible=c.solda;
+      {const D=M.DOB,co=Math.cos(c.tampa),si=Math.sin(c.tampa),dy=65-D[1],dz=-11-D[2],to=o.tam;for(const a of AM){const x=a.s*M.XS,A=new THREE.Vector3(x,54.4+to[1],-24+to[2]),B=new THREE.Vector3(x,D[1]+dy*co-dz*si+to[1],D[2]+dy*si+dz*co+to[2]),u=B.clone().sub(A).normalize();estica(a.corpo,A,A.clone().addScaledVector(u,14));estica(a.haste,A.clone().addScaledVector(u,13),B)}}
+      if(wt!=t){wt=t;for(const q of TR){const B=q.a.map((v,i)=>v+o[q.g][i]);q.l.geometry.dispose();q.l.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...q.a),new THREE.Vector3(...B)]);q.l.computeLineDistances()}}for(const q of TR)q.l.visible=t>0&&!mv;
+      const d=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));cam.position.copy(d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+      let a=[1e9,1e9],b=[-1e9,-1e9];for(const n of N)if(n.o.visible)for(let i=0;i<8;i++){V.set(i&1?n.bb.max.x:n.bb.min.x,i&2?n.bb.max.y:n.bb.min.y,i&4?n.bb.max.z:n.bb.min.z);V.x+=o[n.grp][0];V.y+=o[n.grp][1];V.z+=o[n.grp][2];V.applyMatrix4(cam.matrixWorldInverse);a=[Math.min(a[0],V.x),Math.min(a[1],V.y)];b=[Math.max(b[0],V.x),Math.max(b[1],V.y)]}
+      if(live||(mv==2&&t==0))for(const p of[...(live&&mv!=2?[[78,48,-13],[78,60,30]]:[]),[-35,108,16],[35,108,16]]){V.set(...p).applyMatrix4(cam.matrixWorldInverse);a=[Math.min(a[0],V.x),Math.min(a[1],V.y)];b=[Math.max(b[0],V.x),Math.max(b[1],V.y)]}
+      const k=Math.max((b[0]-a[0])/(w-44),(b[1]-a[1])/(h-84)),want=[(a[0]+b[0])/2,(a[1]+b[1])/2-12*k,k];
+      fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want;if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.05))dirty=true;
+      const K=fit[2]/zoom;cam.left=fit[0]-w/2*K;cam.right=fit[0]+w/2*K;cam.bottom=fit[1]-h/2*K;cam.top=fit[1]+h/2*K;cam.updateProjectionMatrix();R.render(sc,cam);
+      const Q=[],gap=w<600?21:27;vis(now,d);for(const i in pins){const p=anc(i);pins[i].hidden=live||!mostra(+i)||(!ve[i]&&+i!=sel);if(pins[i].hidden)continue;V.set(...p).project(cam);Q.push({i,x:(V.x+1)/2*w,y:(1-V.y)/2*h})}
+      return Q; };
+  } else {
+    const W=new THREE.Mesh(new THREE.BufferGeometry(),mat());sc.add(W);
+    const bags=[0,1,2].map(()=>{const g=new THREE.Group(),b=(w,h,d,y,z,c,o)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c,transparent:o<1,opacity:o}));m.position.set(0,y,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x12303f}));m.add(e);g.add(m);return m};const sh=new THREE.Shape([[11,17.95],[28,17.95],[29,19.5],[28,22],[20,25],[10,26.04],[10,25.96]].map(p=>new THREE.Vector2(...p))),eg=new THREE.ExtrudeGeometry(sh,{depth:17,bevelEnabled:false});eg.rotateY(-Math.PI/2);eg.translate(8.5,0,0);
+      g.body=new THREE.Mesh(eg,new THREE.MeshBasicMaterial({color:0xbfe6f7,transparent:true,opacity:.9}));g.body.add(new THREE.LineSegments(new THREE.EdgesGeometry(eg),new THREE.LineBasicMaterial({color:0x2c5c72})));g.add(g.body);
+      b(17,.08,8.6,26,5.7,0xe8f7fd,.95);g.s=b(17,.1,2.4,26,3.2,0xf08a24,1);g.d=b(4,.12,1.2,26,8.2,0x10161c,1);sc.add(g);return g});
+    const LV=[null,M.mecParts,M.trasParts], mostra=p=>!mv||LV[mv].includes(p);
+    paint=()=>{for(const n of N){const dim=sel&&n.part!=sel,x=xr&&(n.grp=='car'||n.grp=='cap')&&n.part!=sel;n.o.visible=mostra(n.part);n.m.material.color.setScalar(dim?.32:1);n.m.material.transparent=x;n.m.material.opacity=x?.16:1;n.m.material.depthWrite=!x;n.m.renderOrder=x?5:0;n.l.material.color.set(x?0x62ad9a:0x0a1016)}W.visible=mv!=1;W.material.color.setScalar(sel?.32:1);T.forEach(q=>q.m.visible=!mv);T.forEach(q=>q.m.material.color.setScalar(sel?.4:1));dirty=true;kick()};
+    txt=()=>{$('go').textContent=goal>.5?'Montar':'Explodir';const s=M.steps.findIndex(q=>t<q.b-1e-6);$('passo').textContent=mv==1&&t<=0?'Entrada à direita, saída à esquerda':mv==2&&t<=0?'Interior, sem a tampa traseira':t<=0?'Montada: tudo no encaixe':t>=1?'Totalmente desmontada':'Passo '+(s+1)+' de '+M.steps.length+': '+M.steps[s].n;$('on').setAttribute('aria-pressed',run);$('rx').setAttribute('aria-pressed',xr);$('mc').setAttribute('aria-pressed',mv==1);$('tr').setAttribute('aria-pressed',mv==2)};
+    const vista=v=>{mv=mv==v?0:v;if(mv){goal=t=0;$('t').value=0}[az,el]=[[.62,.5],[.2,.24],[Math.PI+.2,.16]][mv];zoom=1;fit=null;if(sel&&!mostra(sel))pick(sel);paint();txt()};
+    $('mc').onclick=()=>vista(1);$('tr').onclick=()=>vista(2);
+    $('on').onclick=()=>{run=!run;if(run){goal=0;if(calm)t=0}dirty=true;txt();kick()};
+    quadro=(now,dt,w,h)=>{
+      const live=run&&t==0;if(live&&!calm){ang+=dt;dirty=true}if(!dirty)return;dirty=false;
+      const o=M.offs(t);for(const n of N){const q=o[n.grp];n.o.position.set(n.pv[0]+q[0],n.pv[1]+q[1],n.pv[2]+q[2]);if(n.spin)n.o.rotation[n.spin.ax]=ang*n.spin.k*2.5}
+      T.forEach(q=>q.m.position.set(q.b.x+o[q.grp][0],q.b.y+o[q.grp][1],q.b.z+o[q.grp][2]));
+      if(wt!=t){wt=t;W.geometry.dispose();W.geometry=mesh(M.wires(t))[0];for(const q of TR){const A=q.g=='ban'?q.a.map((v,i)=>v+o.est[i]):q.a,B=q.a.map((v,i)=>v+o[q.g][i]);q.l.geometry.dispose();q.l.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...A),new THREE.Vector3(...B)]);q.l.computeLineDistances()}}for(const q of TR)q.l.visible=t>0&&!mv;
+      bags.forEach((b,i)=>{const x=66-((ang*8+i*44+16)%132);b.position.x=x;b.body.visible=!mv;b.visible=live&&mv!=2;b.s.visible=x<12;b.d.visible=x<-30});
+      const d=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));cam.position.copy(d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+      let a=[1e9,1e9],b=[-1e9,-1e9];for(const n of N)if(n.o.visible)for(let i=0;i<8;i++){V.set(i&1?n.bb.max.x:n.bb.min.x,i&2?n.bb.max.y:n.bb.min.y,i&4?n.bb.max.z:n.bb.min.z);V.x+=o[n.grp][0];V.y+=o[n.grp][1];V.z+=o[n.grp][2];V.applyMatrix4(cam.matrixWorldInverse);a=[Math.min(a[0],V.x),Math.min(a[1],V.y)];b=[Math.max(b[0],V.x),Math.max(b[1],V.y)]}
+      const k=Math.max((b[0]-a[0])/(w-44),(b[1]-a[1])/(h-84)),want=[(a[0]+b[0])/2,(a[1]+b[1])/2-12*k,k];
+      fit=fit&&!calm?fit.map((v,i)=>v+(want[i]-v)*.15):want;if(fit.some((v,i)=>Math.abs(v-want[i])>want[2]*.05))dirty=true;
+      const K=fit[2]/zoom;cam.left=fit[0]-w/2*K;cam.right=fit[0]+w/2*K;cam.bottom=fit[1]-h/2*K;cam.top=fit[1]+h/2*K;cam.updateProjectionMatrix();R.render(sc,cam);
+      const Q=[];for(const i in pins){const g=M.parts[i][2],p=M.anchor(i,t),hid=!xr&&g=='int'&&t<.3;pins[i].hidden=live||!mostra(+i)||(!mv&&(!!hid||(+i!=sel&&(M.mecParts.includes(+i)||+i>23||+i==21))))||(mv==2&&(+i==1||+i==23)&&+i!=sel);if(pins[i].hidden)continue;V.set(...p).project(cam);Q.push({i,x:(V.x+1)/2*w,y:(1-V.y)/2*h})}
+      return Q; };
+  }
+  // ---- controles comuns ----
+  $('go').onclick=()=>{goal=goal>.5?0:1;if(goal)run=false;if(calm)t=goal;dirty=true;txt();kick()};
+  $('rx').onclick=()=>{xr=!xr;paint();txt()};
+  $('t').oninput=e=>{t=goal=e.target.value/1000;run=false;dirty=true;txt();kick()};
+  const zm=k=>{zoom=Math.max(.6,Math.min(5,zoom*k));dirty=true;kick()};$('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);
+  const pt=new Map();let pd=0;
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pt.set(e.pointerId,[e.clientX,e.clientY]);pd=0;try{st.setPointerCapture(e.pointerId)}catch(_){}});
+  st.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1){az-=dx*.008;el=Math.max(-.2,Math.min(1.45,el+dy*.006))}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zm(d/pd);pd=d}dirty=true;kick()});
+  for(const x of['pointerup','pointercancel'])st.addEventListener(x,e=>{pt.delete(e.pointerId);pd=0});
+  st.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+  st.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zm(Math.exp(-e.deltaY*.01))}},{passive:false});
+  const ro=new ResizeObserver(()=>{R.setSize(st.clientWidth,st.clientHeight);fit=null;dirty=true;kick()});ro.observe(st);
+  function frame(now){ raf=0; if(!vivo) return; const dt=Math.min(.05,((now-last)||16)/1000); last=now;
+    if(t!=goal){const d=goal-t,s=dt/(VAC?11:9);t=Math.abs(d)<=s?goal:t+Math.sign(d)*s;$('t').value=t*1000;dirty=true;txt()}
+    const w=st.clientWidth,h=st.clientHeight;
+    if(w&&h){ const Q=quadro(now,dt,w,h);
+      if(Q){ const gap=w<600?21:27; for(let r=0;r<12;r++)for(let i=0;i<Q.length;i++)for(let j=0;j<i;j++){let x=Q[i].x-Q[j].x,y=Q[i].y-Q[j].y,m=Math.hypot(x,y)||1;if(m<gap){const s=(gap-m)/2/m;Q[i].x+=x*s;Q[i].y+=y*s;Q[j].x-=x*s;Q[j].y-=y*s}}
+        for(const q of Q)pins[q.i].style.transform='translate('+(q.x-gap/2+1)+'px,'+(q.y-gap/2+1)+'px)'; } }
+    if(dirty||t!=goal||(run&&t==0)) kick(); }
+  function kick(){ if(vivo&&!raf) raf=requestAnimationFrame(frame); }
+  // ---- fechar: libera o WebGL e volta para a consulta ----
+  const fechar=volta=>{ if(!vivo) return; vivo=false; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown',esc_); window.removeEventListener('popstate',pop);
+    try{ sc.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); R.dispose(); R.forceContextLoss(); }catch(_){}
+    root.remove(); document.body.classList.remove('v3-on'); V3D_OPEN=null; if(volta) try{ if(history.state&&history.state.v3d) history.back(); }catch(_){} };
+  const esc_=e=>{ if(e.key==='Escape') fechar(true); };
+  const pop=()=>fechar(false); // botão voltar do celular/navegador fecha a página 3D
+  document.addEventListener('keydown',esc_); $('back').onclick=()=>fechar(true);
+  try{ history.pushState({v3d:1},''); window.addEventListener('popstate',pop); }catch(_){}
+  V3D_OPEN={fechar:()=>fechar(true),key};
+  paint(); txt(); kick(); $('back').focus({preventScroll:true});
+  if(!calm) setTimeout(()=>{ if(vivo&&t==1&&goal==1&&!pt.size&&!sel){ t=0; goal=1; txt(); kick(); } },600);
+}
+window.v3dOpen=v3dOpen;
+
 </script>
 <script>
 /* =====================================================================
@@ -1849,7 +2076,7 @@ function attachSearch(input,list,onPick){
   const dd=input.parentNode.querySelector('.dd'); let res=[],act=0;
   function draw(){
     if(!res.length){dd.innerHTML=input.value.trim()?'<div class="none">Nada encontrado</div>':'';dd.style.display=input.value.trim()?'block':'none';return;}
-    dd.innerHTML=res.map((o,i)=>'<div data-i="'+i+'" class="'+(o.c.startsWith('MQ')?'mq ':'')+(i===act?'act':'')+'"><b>'+o.c+'</b>'+esc(o.d)+(o._fz?' <small class="fz">≈ parecido</small>':'')+(o.c.startsWith('MQ')&&apelido(o.c)?'<br><small class="apel">Também conhecida como: '+esc(apelido(o.c))+'</small>':'')+(o.c.startsWith('MQ')&&siteMQ(o.c)?'<br><small class="sitenm">🌐 Site Cetro: '+esc(siteMQ(o.c))+'</small>':(SITE[o.c]?'<br><small class="sitenm">'+CP_ICON+'Cetro Parts: '+esc(SITE[o.c])+'</small>':''))+'</div>').join('');
+    dd.innerHTML=res.map((o,i)=>'<div data-i="'+i+'" class="'+(o.c.startsWith('MQ')?'mq ':'')+(i===act?'act':'')+'"><b>'+o.c+'</b>'+esc(o.d)+(o.c.startsWith('MQ')&&v3dKey(o.c)?' <span class="v3tag" data-v3="'+o.c+'" title="Abrir a vista explodida 3D">'+V3D_ICON+'Vista 3D</span>':'')+(o._fz?' <small class="fz">≈ parecido</small>':'')+(o.c.startsWith('MQ')&&apelido(o.c)?'<br><small class="apel">Também conhecida como: '+esc(apelido(o.c))+'</small>':'')+(o.c.startsWith('MQ')&&siteMQ(o.c)?'<br><small class="sitenm">🌐 Site Cetro: '+esc(siteMQ(o.c))+'</small>':(SITE[o.c]?'<br><small class="sitenm">'+CP_ICON+'Cetro Parts: '+esc(SITE[o.c])+'</small>':''))+'</div>').join('');
     dd.style.display='block';
   }
   let tm=null;
@@ -1865,7 +2092,7 @@ function attachSearch(input,list,onPick){
     else if(e.key==='Enter'){onPick(res[act]);dd.style.display='none';e.preventDefault();}
     else if(e.key==='Escape'){dd.style.display='none';}
   });
-  dd.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){onPick(res[+d.dataset.i]);dd.style.display='none';e.preventDefault();}});
+  dd.addEventListener('mousedown',e=>{const v=e.target.closest('[data-v3]'); if(v){ e.preventDefault(); dd.style.display='none'; v3dOpen(v.dataset.v3); return; } const d=e.target.closest('[data-i]');if(d){onPick(res[+d.dataset.i]);dd.style.display='none';e.preventDefault();}});
   input.addEventListener('blur',()=>setTimeout(()=>dd.style.display='none',150));
 }
 
@@ -1945,6 +2172,7 @@ function render(){
       ${m.code&&apelido(m.code)?'<div class="apel" style="margin-top:4px">Também conhecida como: '+esc(apelido(m.code))+'</div>':''}
       ${m.code&&siteMQ(m.code)?'<div class="sitenm" style="margin-top:4px">🌐 Site Cetro: '+esc(siteMQ(m.code))+'</div>':''}
       <button class="xbtn mainact ico ${m.part?'i-find':'i-explode'}" ${(m.code||m.part)?'':'disabled'}>${m.part?'Mostrar MQs que usam esta peça':'Explodir MQ em Peças'}</button>
+      ${!m.part&&v3dKey(m.code)?'<button class="v3open">'+V3D_ICON+'Vista explodida 3D com os PCs</button>':''}
       ${m.part?`<div class="row" style="gap:8px;margin-top:8px"><a class="sitebtn ico i-link" style="margin:0" target="_blank" rel="noopener" href="${siteUrl(m.part)}">Ver peça no site da Cetro</a><a class="sitebtn" style="margin:0" target="_blank" rel="noopener" href="${partsUrl(m.part)}">${CP_ICON}Ver peça no Cetro Parts</a></div>
       <div class="hint" style="text-align:center">Se o site não mostrar a peça, ela pode não estar à venda online.</div>`:''}
       ${m.part?'':`<a class="sitebtn ico i-link ${m.code?'':'off'}" target="_blank" rel="noopener" href="${m.code?siteUrl(m.code):'#'}">Ver equipamento no site da Cetro</a>
@@ -1990,7 +2218,7 @@ function render(){
     rf.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{m.status=b.dataset.s;render();});
     rf.querySelectorAll('.fin .lvl button').forEach(b=>b.onclick=()=>{m.level=b.dataset.l;render();});
     rf.querySelectorAll('.post button').forEach(b=>b.onclick=()=>{m.post=b.dataset.p;render();});
-    const xb=$('.mainact'), xbox=$('.xpbox');
+    const xb=$('.mainact'), xbox=$('.xpbox'); const v3b=c.querySelector('.v3open'); if(v3b) v3b.onclick=()=>v3dOpen(m.code);
     if(m.part){
       xb.onclick=()=>{ if(OPENWH.has(m)){ OPENWH.delete(m); render(); return; } OPENWH.add(m); drawPart(m,$('.partbox'),xb); };
       drawPart(m,$('.partbox'),xb);
@@ -2221,7 +2449,7 @@ function drawXP(m,box,btn,card){
     if(r.man.length) groups[1][3]=false;
     const TAGS={1:'do modelo',2:'da família — conferir',3:'genérico'};
     const tw=(r.refName?'<br><b style="color:var(--warn)">⚠ O cadastro base deste código tem outro nome que as versões REF. A explosão usou o nome das REF: '+esc(r.refName)+'</b>':'')+(r.twins.length? '<br>Também considerado como a mesma máquina: '+r.twins.map(o=>'<b>'+o.c+'</b> '+esc(o.d)).join('; '):'');
-    box.innerHTML='<div class="xp">'+(r.fuel?'<div class="fueltag">'+CHURR_FUEL_TXT[r.fuel]+'</div>':'')+'<div class="sum">'+r.t1.length+' do modelo · '+(r.sim.length?r.sim.length+' semelhantes · ':'')+r.t2.length+' da família · '+r.t3.length+' genéricas'+(r.envset.length?' · '+r.envset.length+' conjunto de envase':'')+(r.med.length?' · '+r.med.length+' pela medida':'')+(r.sup.length?' · '+r.sup.length+' pelo tipo de impressão':'')+(r.coc.length?' · '+r.coc.length+' de cocção':'')+(r.pneu.length?' · '+r.pneu.length+' pneumáticas':'')+(r.pwr.length?' · 🔌 '+r.amp+'A':'')+(r.cust.length?' · '+r.cust.length+' customização':'')+(r.dig.length?' · '+r.dig.length+' dígitos':'')+(r.uc.length?' · '+r.uc.length+' uso e consumo':'')+tw+'</div>'+
+    box.innerHTML='<div class="xp">'+(v3dKey(m.code)?'<button class="v3open v3in">'+V3D_ICON+'Abrir a vista explodida 3D desta máquina</button>':'')+(r.fuel?'<div class="fueltag">'+CHURR_FUEL_TXT[r.fuel]+'</div>':'')+'<div class="sum">'+r.t1.length+' do modelo · '+(r.sim.length?r.sim.length+' semelhantes · ':'')+r.t2.length+' da família · '+r.t3.length+' genéricas'+(r.envset.length?' · '+r.envset.length+' conjunto de envase':'')+(r.med.length?' · '+r.med.length+' pela medida':'')+(r.sup.length?' · '+r.sup.length+' pelo tipo de impressão':'')+(r.coc.length?' · '+r.coc.length+' de cocção':'')+(r.pneu.length?' · '+r.pneu.length+' pneumáticas':'')+(r.pwr.length?' · 🔌 '+r.amp+'A':'')+(r.cust.length?' · '+r.cust.length+' customização':'')+(r.dig.length?' · '+r.dig.length+' dígitos':'')+(r.uc.length?' · '+r.uc.length+' uso e consumo':'')+tw+'</div>'+
       '<input type="text" class="xf" placeholder="🔍 Filtrar nesta lista (ex.: resistência, teflon, placa)">'+
       '<div class="natf"><button data-n="">Todas</button><button data-n="desg">📤 Só reposição periódica</button><button data-n="sup">📥 Só suprimentos</button><button data-n="pwr">🔌 Alimentação</button><button data-n="doc">📑 Manuais</button></div>'+
       groups.map(g=>'<details data-g="'+g[0]+'" '+(g[3]?'open':'')+'><summary>'+g[1]+' ('+r[g[0]].length+') <small>— '+g[2]+'</small></summary><div class="xl"></div></details>').join('')+
@@ -2254,7 +2482,7 @@ function drawXP(m,box,btn,card){
     }
     f.oninput=()=>{ ui.q=f.value; paint(); }; paint();
     if(XPSCROLL!=null){ const y=XPSCROLL; XPSCROLL=null; window.scrollTo(0,y); requestAnimationFrame(()=>window.scrollTo(0,y)); }
-    box.querySelector('.xlink').onclick=()=>openLinks(m.code);
+    box.querySelector('.xlink').onclick=()=>openLinks(m.code); const v3i=box.querySelector('.v3in'); if(v3i) v3i.onclick=()=>v3dOpen(m.code);
   },20);
 }
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600);}
