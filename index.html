@@ -63,6 +63,16 @@ button.ghost{border:none;background:none;color:var(--bad);padding:4px 8px}
 .search{position:relative}
 .dd{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1px solid #d1d5db;border-radius:7px;max-height:280px;overflow:auto;box-shadow:0 8px 20px rgba(0,0,0,.12);display:none}
 .dd div{padding:7px 10px;cursor:pointer;font-size:13px;border-bottom:1px solid #f3f4f6}
+.marca{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.marca span{font-size:12px;font-weight:700;color:var(--mut);margin-right:2px}
+.marca button{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border-radius:8px;border:2px solid transparent;background:#efecfa;opacity:.55;font-weight:700;font-size:12.5px;color:var(--pri)}
+.marca button img{height:20px;display:block}
+.marca button.lx{background:#000}
+.marca button.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px rgba(98,173,154,.25)}
+.marca button:hover{opacity:.9}
+.mtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:700;vertical-align:middle}
+.mtag.x{background:#000;color:#3fd1b0}.mtag.fl{background:#f3e8d6;color:#92400e}
+.dd .hidmore{color:var(--pri);font-weight:700;font-size:12.5px;cursor:pointer;background:#f6f3fc}
 .dd div b{color:var(--pri);font-family:ui-monospace,Consolas,monospace;margin-right:6px}
 .dd div.act,.dd div:hover{background:#faf8fd;box-shadow:inset 4px 0 0 var(--acc)}
 /* Equipamentos (MQ) sempre em destaque roxo-claro na lista, separados das peças */
@@ -500,7 +510,7 @@ body.v3-on{overflow:hidden}
   <div id="home" class="home-only">
   <section class="hm2" aria-labelledby="hm2t">
     <div class="hm2-hero">
-      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.20 (Beta)</span></span></h2>
+      <div class="hm2-txt"><h2 id="hm2t">Peças e <span class="nw">Equipamentos<span class="vtag">v01.21 (Beta)</span></span></h2>
         <p>Consulte peças e equipamentos, exploda cada máquina em suas peças e monte etiquetas Refurbished.</p>
         <div class="hm2-act">
           <button class="hm2-b pri ico i-find" id="hgoCons" type="button">Consultar peças</button>
@@ -518,7 +528,8 @@ body.v3-on{overflow:hidden}
       <div id="dash" class="card"></div>
       <div class="hm2-side">
         <ul class="hm2-facts"><li>Funciona direto no navegador, no celular ou no computador</li><li>Peças classificadas: 📥 suprimento, 📤 reposição, 🔌 cabo e 📑 manual</li><li>Vincule peças que faltam e envie a sugestão ao responsável</li><li>Preparado para integração com a rede da Cetro / TOTVS</li></ul>
-        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.20 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+        <details class="card info notes"><summary><b>🆕 Notas da atualização · v01.21 (Beta)</b></summary><p style="margin:10px 0 0;font-size:13px;font-weight:600">Parabéns! Chegamos na versão Beta 🎉</p><ul>
+          <li><b>Filtro de linha na busca (v01.21):</b> acima da busca tem os botões Cetro Duty, CetroX e Todas. A busca abre em Cetro Duty; as serras saíram da lista da Duty (comercialização encerrada) e aparecem em "Todas" com a marca "fora de linha". As peças aparecem sempre. Quando algum equipamento fica de fora do filtro, a lista avisa e um toque mostra todas as linhas.</li>
           <li><b>Mais peças do modelo (v01.20):</b> uma nova rodada de pesquisa olhou as máquinas que só tinham peças da família (envasadoras, seladoras, flow packs, moinhos, fornos, fechadoras e outras). 41 máquinas ganharam peças do próprio modelo e 137 ganharam peças da família com evidência. As peças que já existiam continuam onde estavam. O "do modelo" do painel subiu de 67,35% para 70,34%.</li>
           <li><b>Vista explodida 3D com os PCs (v01.19):</b> a MQ000185 (Seladora a Vácuo CCVS 600) e a MQ000480 (Seladora Contínua CASM 1000) ganharam uma página 3D. Procure pelo selo com o cubo na busca, ou use o botão "Vista explodida 3D com os PCs" no cartão e dentro da explosão. Lá dá para desmontar peça por peça, girar, ver em raio-X, rodar a máquina e tocar em cada peça numerada para ver os PCs da base ligados a ela. Voltar (ou Esc) retorna à consulta.</li>
           <li><b>Animação da seladora a vácuo (v01.18):</b> ajustes finos no movimento da câmera e no raio-X da seladora a vácuo da Home.</li>
@@ -2073,17 +2084,29 @@ function renderOut(){
   save();
 }
 
-function attachSearch(input,list,onPick){
-  const dd=input.parentNode.querySelector('.dd'); let res=[],act=0;
+/* v01.21: filtro de linha na busca de equipamentos — Cetro Duty (padrão), CetroX ou todas. As serras SFO saíram da lista da Duty
+   (comercialização encerrada) e continuam em "Todas". O filtro só vale para máquinas (MQ); peças aparecem sempre. */
+const LOGO_DUTY='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOwAAAAwBAMAAADgAYtzAAAAMFBMVEX8+v/39f708v3z8f7z8fzy8fvy8P3w7/ri3+6yr8R7eJNjXoRhW4hfW4FbVntVUXNgzlc4AAAQzUlEQVR42m2Ye3xU1bXHv/vMAALJnH0mCSCQzCMgoiRMmKC9lUCCaK9VMAYf+MAiCKjVCtQrV6it9KHFXkT4WG2xSrVaVCpQ8dHySnjoVTFhEt6vzCS8CZmzzySiJMzZ/WMCV71df63z2Xut39pr7fXYR0QBUeDxxXSOG9xZFCND4R0h2djFa6FMAVgF24rjAERqpKcopspjoAWApyjmSQOQirhHWqWZCGNBrEBdUAHhpALwawu8gKfcadGJW2turK9YPrqtOAEQSPnCYRoBUsNFSx6A8pVkARD9W2W3davyrt1ggdE2IWEEXSPwZW0APIemJQa1ZytjhJ+sNbelIlygNeOxsu16z7C81YU+RBTs2162H9fLUv+1Jh1ed2HbkCtWXxQxck9nGL8lAaLW6eUz5UKjSmnlPZ1xAHPT1eAZ9ip4xyhqQUQPqQsaxMgDCi6zsm1fNeRNFlFoPzVphETv/83d1UNuubCx5YUFF2FPHotmmBO/mhIDop/fEJLofb+s0vHSVHnGjZ/+ZUqM0s2zwf0f6Z0Ket5ceUGDfuK/JZxsX+1vWALuU17gyqqRNztYnfL3JZ+sQANgLXVmgJ3hl6T6lEtAH+r76OQYbR03XD/GVv4K/6/LRGd4uhISXH/o9xPcmiPTlej5ixzndknHA32mXEDtfLDPFO384+eVO+bMgBeu9FKyavfkUZssbM8D9h7qtLQtwNC0JtAKCwxcfdjGQudMPNVG8cdvrcivg2TbzNZ2x+nXqEAr67pyduHqdKNoAVVrqmJ0LWhlAUXdH7qnXlf9RBcN3mT64jGDuptfHN3kt6xwwa6rawhBOGOhBPzhzIdChMMS0brrwRfY88Pfj9YCjPyPv7cUlASMEIfaJ73XNEZcjEwX5+9SZ25FND9svBUIEXgjz6DbiptjuAniKj22HC0zgAqlbTsBZsbpGjSIbO/8seqPlUlDOqZysjzzA0jATsYRrX0WlsmL0cyQ7QDYNgxtgqOB94wxrvGWr8jL6TluQLVVOMEdbatiJExEGFA7yR1HUilZimoAbGsQybhoDuy54n63Odhc4UhHeS9bWwAwKMhhZdRNurLqW6AiipsAf1R30m1+QyLrhtlP1phmIljgFcMHN5hm4GXyioqfHvUBmFnLAM6ayyDP9LnL4GsDJbOXkVeszvf9MJjbhhj1MpelZVbVvWVoqQ6sE4Nd02fc+37GN0kwgnQ7vQwxMS4Orkf7EkkQIhQM6IIXizZ7xf8+ElDejXPp+dfaF/MBVTATEIVDZwrzVYT5kkr0yb8RmMm8MmWUjPesjZtN/3wwctd9jnJCAjBOPHP819PiYlew8o1vHNZ4ybF73YI4MVeJafL8FlPunjm+3tokwSt3BoTZ+dnU5oHbT1SeP6aBSQFwmzfO7t5JQImqL+ncDDCXxT+VtjREeb248rq5LBrks768qw3A6P7obwcVIMxt3/Sxe4fWH8gmuv8gIFZOXNF/WqMOb5bN+69M4cUK1vsCLw6o8ny6u7UYIFUFuEsL2muuEQmJfXTDyOEAriFJBEAYmK4VO3CXM5yEdAD0Te+WHx4TDxw3MngQdIBD8RwJpDv/JsxmFs9OuYVJfc30yoTtFULpVFyWVBPNzoJwUjSNAz43ffVlppZSCXeESiMFf7J7ulIV6GCc5lPWmZzEwK6Lozw4hrN4CnZOHSC0p2SrAES9mX+JA7SFlD40rPT9bOOw1ZZsrjHJmJfwAbW6yzmNjY2NQDr2TY9pNXfh0gaRsgdWQpBiwMU25ZpMWocsLXGDzSgQLuhvyiqFQHXEtWsJ8fbDWuHtWgDLSqrvbP8Wtd8mgvEmsa4qUwgsEQSgsqu4CKEwkMgmfbFUfJu8P3NqcIdtcQADLAimcCzDjCRIgD8aDRdG+E7i4+pknZsfSnrWSGyx1ZIJTxyhuhCMOgki4XMA7U/z7w7g2yrA93QC8Cpb44ZwXbvenFD+4YW8dYVU35FSwJFr5v4k4YNy9UVJQJKxGy2SqfH9UzKVDB9VaJGEYP3/szvxn01lyrOqAMCLdhDOvLOF52/f1w0g5XtAQ9+73ss5/x1YSVv6pcparVTA/9DxAX+d4KKVAASDv3jzD4mA6JASRElq0IdgYAXtb8rH85MJKU5VNirwuubmbOvYkElc+lffvaOAYBbAqRcmHPk2qjG2TjrFN/Uv1Q0yte2qO3k2oO2BS+7rBrjP9nmsLKV10wAFWjzx/C8TiOrvnFbjBhUYCvC6dzo+aV/7tsorGjYvtQdHpf8A0FmdRgn+z1VZfypUMvVUy7EbmstUfllKFMal1Gc9QEHn2+SmbAqWTPc1mLQPXTg4YSVOBRImaMtBJjPhMKRSuABeIQ5Orgk1305rwviPnxDStM8AeN1yVGyCsiC8yaNAy8cX53O0f51uajGV0zCDQ0IdPVp8+HJhMUjSqNBJw72zOd/S18szTQi7ax5UXbDB864SkFaAl7+fHRfSeoOQpCsim+ME0xsADyBbtVRu120STJ/fkDg/aUaZ97nHmiy7FtBXbom0oiGZREg79++T3604NDlm29iWe839Fx2VCbGdDTpzBzEYO6m2QGFJyF0VA4mwrHA4ZCjNhTTQAFK59UhjfjBr0vJAZmxr3/SbWFc7RbqFB+bsGrT1uZQCLJ2zqQ0wQUEiAyu5GDODxEeL3g8B+HvvqwTbVgpbaQ1EQKPTaA9oxaRmW20ryKH7/K0VAG0D9j+Saf8IS+R+/mnhMMomvVIB6LaBn2UDR2NodPm3sxDwYmcNXefeohAtK14UYoS2MgvblPIIEZZp4ghEmKwt49e/qUVHwZUbb9hOpcJa/9EHh0aY5OQCnFm37y8lO+3W1Efyfhur5ZUlFtAQzclVx6q7zugt1E49kVhmPN8T+nGrRO9b6r179zsXh1Rpw4HT4PlkoMw/vRJ9eq2zDHSvyOYmnj0jsU+8dFOaPX1fzpTshd1v9DdCuOMRLdHJh2alYnjcgpehtQu1vt8ySFV3zR34jp9L5BTs6Ht3apOn5UJt6lsW9xT/CZi2NdufvQohgreujAOhqi1hei0XwXi3ymQorro6hrh9wJtZEsINP1xsYXeb5WyUUHHmz+D9Ub0G8G9XUCgvwOZm7yxOq5HpVaJy9Yi2CNBI6O/5NuaxykRwe7DeCOwsThS9L7Ojone3NTdXBzcWlsfSIxOuLyZVW0EYhDxYuKogJw7tHZdFaptG9D+6KQiMeWOKOFzr7xoiDSK0iFgXrJAIN7d3/b9rG6E44Bm+ESLKyQhLpW2thMQCrbC0AvxmHGG5ChASbLANM/MWc0XQRmiitTYWYF1sfDktjtFqaUWXku/cvLQbbiRlSAUIdBJAWBeLnhYIlFSZhYuZqgF/EkpUJv80Fn7ZmKkCUfCWo9UXg4NapZssOxWxOjczjg2eInY417pxhSfCJn+Fm3CCWLXoQmoJa5UTxK1TWC7tESHtRl1IrRir4rrQ1zxgjSfii5XKRjfHhrDSjtvoqbBlHCGhFhGlvWcMY5w6oGBIvmV8plSPe3bsoCSwhvt8zxsVytMR8/x0/Y4eNwafk2ruuzcvIuruEOO2K7j6mi0SsV2Bf5qxkMIJi8X15jpHdwsPXeOJ1HKLWMVtnWuAvmMO1Gtxe7o2jijJFVFP76+mmslZjwwGvb9Nnr/UMvcuHVnFvhMVelHbAvfd5JdVQfcXxgJ30ZGlVvKJ+9+bwyLPLPfA5aD3fRRoDA3rJyH5u7Ej5ckVs/Wim/qFdPLwsfJzf77DfDJntn7yMQmctM+VmPbG9Ce/NO0Du4hOvXyVqzuWWKuTtvtWjzmXrk66p2fPWe0+1dPtGHKFfvPW6Jwf6nOe3+nXZi3TdnpF377VHTP666+nrNa2+7Zx2bjwrOVau6d/NWu5XtLTPdfj0mpXn+v+Y72iZLW7oKc+J55ztXYX9Fut7c6nrl6ltfv8HAOmjVf2x0PydCPxifPcp0dRt/sq166RIbvpzvurW4JweHXzk4Ub4n+cXq1jE6fIpEqTrKmxN2n7qsUuBnpDXB8bBNWOPEzH0+cdm2xZDXb11WyAdJ2twD8+rvVXDTfHtXYSXmrGb21xpvz2Jngnr1meCLRtb7v5+/c+HfLfFxPSzN+W0GvGOEcvN0f9YOGhYStzU5ci2KnAstyVuX5ZVVeO8KwzKqznXxWmCrpI422nYKzCHW6ZgUcjCIz1Cj1ty+mm4PMTObgy+MJYw3PcV7T38Vd/8zq+vXGd99rorDsedpywXdwnVwqkbjKFJeaPjoq3J+Sk/jEzEegb0QyXYNqFJ34+vPsaeweYqBx7FqY2M3nz9d1BGRSO5khEobG0nawXCHdSZVChJ1n9vVDge2aWmq8QlkUnSvd4sCH7rt8uqHhTOv18gb/kSz5ONh4JNQQR9mOt2VbN7UggIeJiahqZBtzCEa0HMo9ahRo+9mDunPs1QPbYhgJwr3MGXDK0bNvY0CNbFgweEXrwEwMpkEsfv+x1zdAxIVtikxBgbnHMQ0F/cVwGIf+BbfkDfr1GYHv+nEJBCpDIoZFdHcMAbYyz6FMDaCV7PCts7/RyqQBttEvATYXo/uraManbn3TftzzXP6W9kPB1oM0ikbo13vuEMtPuhw/nb/9RalfodEwe2T8MaHPOGJvahmkhl8wTAJ+jAfe68zsSEhAsE+OmPoHCkS4/WBYKNX3/HICuGQ1wpGWd9k166ExOs7znzqU5sk+rgZtqf2aW4rhQNYkNNTqVWvqr0YGnlikfJ0VAnIoArmFbeniJ7bthZmHTqR+LXTMWpFrKtaeuzX1xJxotTjxq4gj6LVD4eg54ph1TWCCsL4IgCKYbE+VvPTWzMdDtzecfP1wu273pG530xFg9Hbpg1Rz3nsr3Cm7dubXDHG8jlG70dNXTvrZSR9+a5VwblFuWF8lbPfWtCLl+dO8W6doIfcXrLt0P3aN27jrZ2WdmH19gi9YAfdcWAIdH5nkaPp4ebhOnnRnhti3JSkO0P+RNRSMqImRyW7dfBA6WtAXKPp0iz4wY5pwZNyp1LDNMhSWMfs0s8da+eP+6cm/imt1I66v3uy/O/EK67VbvarnoaENg2P4pwdS4Eb1fEOG0RPJFCdoTzb22hJ+K0vIBajalFaNP9/b09+V09jq+e3/PXidVZ6NRt9EvWjfN8362fsje1/f59i4cc+Jrvjbb3a9qLhn0Wj91qP4y7zv+r86u+2dB7+Mtbcleb7uawuSePYc/Ezc29zq7e86os8rcvUX2TopF3z/Zuiy4b3VFsnFP49GU7Rzb9Lvgia+O1z60X0TxHJxpLswx41bp586U14N1z+h5U2Ol70RipbXdOjK/d7yNowZtwtNxctapN7NzKl5+XD95j/+DlrwWPc3YWOq2xnT58mhbduNM81m/PDwp2LEk2N45OLI8OOqNez7AzgI1ZXmf+9I/m1rb8LR+tiomohBd7+SNijkTV47s/V6AyLticFrHbzkarLnpS3MjgOewCRZ4il7xl7Zy5O7lRpVnx6jdvfI2d2IVf9gZ0iPNjdHacaffm5hdU3p+VV5ZrHjt5LVGSyT44eS1ZauDUWRN1g7ruvM7R78ipn+hPP1hQOE1ffXJUanu/VKtPem89HzpKXHbypENl2wtPHgWQI9r6zR6gHH2+u7xSzD23pu2d+bu/d7R+v6Rbl8NPDqq8Vxt+ET/E1nHrmrucXL3oN5FNZfsvUMFi6Ibhhwf2Lp9/L643VAaKx6RjukdRZfUCv4FKbjnttg5zgAAAAAASUVORK5CYII=', LOGO_X='data:image/png;base64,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';
+const CETROX=new Set(['MQ001147','MQ001353','MQ001354','MQ001447','MQ001448','MQ001449','MQ001450','MQ001451','MQ001452','MQ001453','MQ001454','MQ001455','MQ001456','MQ001457','MQ001458','MQ001459']);
+let MARCA='duty'; try{ MARCA=localStorage.getItem('sipe.marca')||'duty'; }catch(_){}
+const mqBase=c=>String(c).toUpperCase().replace(/-R[A-D]$/,'');
+const ehSerra=c=>FORA_DUTY.has(mqBase(c))&&!CETROX.has(mqBase(c))&&mqBase(c)!=='MQ000000';
+const marcaOk=o=>!o.c.startsWith('MQ')||MARCA==='todas'||(MARCA==='x'?CETROX.has(mqBase(o.c)):!FORA_DUTY.has(mqBase(o.c)));
+const MARCA_NOME={duty:'Cetro Duty',x:'CetroX',todas:'Todas'};
+function attachSearch(input,list,onPick,filt){
+  const dd=input.parentNode.querySelector('.dd'); let res=[],act=0,hid=0;
+  const run=()=>{ let r=search(list,input.value,filt?160:undefined); if(filt){ const k=r.filter(filt); hid=r.length-k.length; r=k.slice(0,40); } else hid=0; return r; };
+  input._rerun=()=>{ if(!input.value.trim()) return; res=run(); act=0; draw(); };
   function draw(){
-    if(!res.length){dd.innerHTML=input.value.trim()?'<div class="none">Nada encontrado</div>':'';dd.style.display=input.value.trim()?'block':'none';return;}
-    dd.innerHTML=res.map((o,i)=>'<div data-i="'+i+'" class="'+(o.c.startsWith('MQ')?'mq ':'')+(i===act?'act':'')+'"><b>'+o.c+'</b>'+esc(o.d)+(o.c.startsWith('MQ')&&v3dKey(o.c)?' <span class="v3tag" data-v3="'+o.c+'" title="Abrir a vista explodida 3D">'+V3D_ICON+'Vista 3D</span>':'')+(o._fz?' <small class="fz">≈ parecido</small>':'')+(o.c.startsWith('MQ')&&apelido(o.c)?'<br><small class="apel">Também conhecida como: '+esc(apelido(o.c))+'</small>':'')+(o.c.startsWith('MQ')&&siteMQ(o.c)?'<br><small class="sitenm">🌐 Site Cetro: '+esc(siteMQ(o.c))+'</small>':(SITE[o.c]?'<br><small class="sitenm">'+CP_ICON+'Cetro Parts: '+esc(SITE[o.c])+'</small>':''))+'</div>').join('');
+    const mais=hid?'<div class="hidmore" data-all="1">+'+hid+' fora do filtro "'+MARCA_NOME[MARCA]+'" — ver todas as linhas</div>':'';
+    if(!res.length){dd.innerHTML=input.value.trim()?(hid?'':'<div class="none">Nada encontrado</div>')+mais:'';dd.style.display=input.value.trim()?'block':'none';return;}
+    dd.innerHTML=res.map((o,i)=>'<div data-i="'+i+'" class="'+(o.c.startsWith('MQ')?'mq ':'')+(i===act?'act':'')+'"><b>'+o.c+'</b>'+esc(o.d)+(o.c.startsWith('MQ')&&CETROX.has(mqBase(o.c))?' <span class="mtag x">CetroX</span>':'')+(o.c.startsWith('MQ')&&ehSerra(o.c)?' <span class="mtag fl">fora de linha</span>':'')+(o.c.startsWith('MQ')&&v3dKey(o.c)?' <span class="v3tag" data-v3="'+o.c+'" title="Abrir a vista explodida 3D">'+V3D_ICON+'Vista 3D</span>':'')+(o._fz?' <small class="fz">≈ parecido</small>':'')+(o.c.startsWith('MQ')&&apelido(o.c)?'<br><small class="apel">Também conhecida como: '+esc(apelido(o.c))+'</small>':'')+(o.c.startsWith('MQ')&&siteMQ(o.c)?'<br><small class="sitenm">🌐 Site Cetro: '+esc(siteMQ(o.c))+'</small>':(SITE[o.c]?'<br><small class="sitenm">'+CP_ICON+'Cetro Parts: '+esc(SITE[o.c])+'</small>':''))+'</div>').join('')+mais;
     dd.style.display='block';
   }
   let tm=null;
-  input.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{res=search(list,input.value);act=0;draw();},120); });
+  input.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{res=run();act=0;draw();},120); });
   // v01.08: ao voltar para a barra (clique, toque ou foco) a lista reabre com o texto que já está nela
-  const reopen=()=>{ if(dd.style.display==='block'||!input.value.trim()) return false; res=search(list,input.value); act=0; draw(); return true; };
+  const reopen=()=>{ if(dd.style.display==='block'||!input.value.trim()) return false; res=run(); act=0; draw(); return true; };
   input.addEventListener('focus',reopen); input.addEventListener('click',reopen);
   input.addEventListener('keydown',e=>{
     if(dd.style.display!=='block'&&(e.key==='Enter'||e.key==='ArrowDown')&&reopen()){ e.preventDefault(); e.stopImmediatePropagation(); return; } // Enter com a lista fechada só reabre a lista, não escolhe sozinho
@@ -2093,7 +2116,7 @@ function attachSearch(input,list,onPick){
     else if(e.key==='Enter'){onPick(res[act]);dd.style.display='none';e.preventDefault();}
     else if(e.key==='Escape'){dd.style.display='none';}
   });
-  dd.addEventListener('mousedown',e=>{const v=e.target.closest('[data-v3]'); if(v){ e.preventDefault(); dd.style.display='none'; v3dOpen(v.dataset.v3); return; } const d=e.target.closest('[data-i]');if(d){onPick(res[+d.dataset.i]);dd.style.display='none';e.preventDefault();}});
+  dd.addEventListener('mousedown',e=>{ if(e.target.closest('[data-all]')){ e.preventDefault(); setMarca('todas'); return; } const v=e.target.closest('[data-v3]'); if(v){ e.preventDefault(); dd.style.display='none'; v3dOpen(v.dataset.v3); return; } const d=e.target.closest('[data-i]');if(d){onPick(res[+d.dataset.i]);dd.style.display='none';e.preventDefault();}});
   input.addEventListener('blur',()=>setTimeout(()=>dd.style.display='none',150));
 }
 
@@ -2150,6 +2173,9 @@ function drawDash(){
       if(k<1) requestAnimationFrame(tick); })(st);
   }));
 }
+function setMarca(m){ MARCA=m; try{ localStorage.setItem('sipe.marca',m); }catch(_){}
+  document.querySelectorAll('.marca button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===m); b.setAttribute('aria-pressed',b.dataset.m===m); });
+  document.querySelectorAll('.qm').forEach(i=>{ if(i._rerun&&i.value.trim()){ i.focus(); i._rerun(); } }); }
 function render(){
   const RF=MODE==='refurb', HOME=MODE==='home';
   document.body.classList.toggle('mode-refurb',RF); document.body.classList.toggle('mode-home',HOME);
@@ -2163,6 +2189,7 @@ function render(){
     c.innerHTML=`
     <div class="card scard">
       <h2>Pesquisa de equipamentos e peças</h2>
+      <div class="marca" role="group" aria-label="Linha dos equipamentos na busca"><span>Linha</span><button data-m="duty" title="Só equipamentos Cetro Duty" aria-label="Cetro Duty"><img src="${LOGO_DUTY}" alt="Cetro Duty"></button><button data-m="x" class="lx" title="Só equipamentos CetroX" aria-label="CetroX"><img src="${LOGO_X}" alt="CetroX"></button><button data-m="todas" title="Todas as linhas, inclusive fora de linha">Todas</button></div>
       <label>Buscar equipamento ou peça (código MQ, PC, UC… ou nome)</label>
       <div class="search"><input type="text" class="qm" placeholder="Ex.: MQ001074, cpvs 420, PC003814 ou resistência"><div class="dd"></div></div>
       <div class="hint">Não sabe o código? Digite como lembrar: tipo, modelo ou capacidade — ex.: "seladora vácuo comercial", "sous vide 6 litros", "SA1000". Erros de digitação são tolerados.</div>
@@ -2208,10 +2235,11 @@ function render(){
     if(WIDE() && RF) document.getElementById('rfside').appendChild(rf); else c.appendChild(rf);
     const $=s=>c.querySelector(s)||rf.querySelector(s);
     const codeI=$('.code'), nameI=$('.name');
+    c.querySelectorAll('.marca button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===MARCA); b.setAttribute('aria-pressed',b.dataset.m===MARCA); b.onclick=()=>setMarca(b.dataset.m); });
     attachSearch($('.qm'),SEARCHABLE,o=>{ $('.qm').value='';
       if(o.c.startsWith('MQ')){ m.code=o.c; m.name=o.d; m.part=''; OPENWH.delete(m); }
       else { m.part=o.c; OPENXP.delete(m); OPENWH.delete(m); }
-      render(); });
+      render(); },marcaOk);
     codeI.addEventListener('input',()=>{m.code=codeI.value.toUpperCase().trim();const o=BYCODE[m.code];if(o){m.name=o.d;nameI.value=o.d;}if(!m.part) $('.mainact').disabled=!m.code;renderOut();});
     codeI.addEventListener('change',()=>{ render(); });
     codeI.addEventListener('blur',()=>{codeI.value=m.code;});
